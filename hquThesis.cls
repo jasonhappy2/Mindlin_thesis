@@ -135,9 +135,11 @@
             张三
         \fi}}}}}
 
-        \makebox[\titlelength][s]{学号}： \underline{\makebox[182pt][c]{\makebox[42pt][s]{\textrm{\textbf{\ifdefined\@id
+        % NOTE: 学号位数较多（11 位）会撑破模板原有的 42pt 内盒、无法居中，
+        % 故此处去掉内盒，直接在下划线盒（182pt）内居中。
+        \makebox[\titlelength][s]{学号}： \underline{\makebox[182pt][c]{\textrm{\textbf{\ifdefined\@id
             \@id
-        \fi}}}}}
+        \fi}}}}
 
         \makebox[\titlelength][s]{指导教师}： \underline{\makebox[182pt][c]{\makebox[\infolength]{\makebox[42pt][s]{\textrm{\textbf{\ifdefined\@supervisorZh
             \@supervisorZh
