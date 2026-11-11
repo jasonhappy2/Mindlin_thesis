@@ -339,26 +339,35 @@
 \end{equation}
 其中 $\mathcal T^{\Gamma_q}:Q\to Q|_{\Gamma_q}$ 为迹算子。将该算子代入上文 LBB 估计式，得
 \begin{equation}
-    \beta_q \leq \inf_{W'\subset W^{n_w}\setminus\ker\mathcal W_h \mathcal I_h^{w}}\ \sup_{w\in W'}
-    \frac{\| \mathcal W w\|_Q}{\| w\|_W} + O(h)
+    \beta_q \leq \inf_{Q'\subset Q_{n_q}\setminus\ker\mathcal W_h \mathcal I_h^{q}}\ \sup_{\boldsymbol q\in Q'}
+    \frac{\| \mathcal W\boldsymbol q\|_W}{\| \boldsymbol q\|_Q} + O(h)
     \label{eq:betaq-estimate}
 \end{equation}
 于是LBB条件成立的必要条件是
 \begin{equation}
-    \dim\bigl(W^{n_w}\setminus\ker\mathcal W_h \mathcal I_h^{w}\bigr)
-    \leq \dim\bigl(W^{n_w}\setminus\ker\mathcal W\bigr)
+    \dim\bigl(W_{n_w}\setminus\ker\mathcal W_h \mathcal I_h^{w}\bigr)
+    \leq \dim\bigl(W_{n_w}\setminus\ker\mathcal W\bigr)
     \label{eq:nec-dim-stress}
 \end{equation}
 左端维数方面，由 $\mathcal W_h \mathcal I_h^{w}$ 的像空间与 $Q^{h}$ 同构，有
 \begin{equation}
-    \dim\bigl(W^{n_w}\setminus\ker\mathcal W_h \mathcal I_h^{w}\bigr)
+    \dim\bigl(W_{n_w}\setminus\ker\mathcal W_h \mathcal I_h^{w}\bigr)
     = \dim(\mathrm{Im}\mathcal W_h) = \dim Q^{h} = 2n_q
     \label{eq:lhs-dim-stress}
 \end{equation}
-右端维数方面，$\ker\mathcal W=\ker\mathcal W^\Omega\cap\ker\mathcal W^{\Gamma_q}\mathcal T^{\Gamma_q}$。由 De Morgan 定理和 Grassmann 定理，将 $Q^{n_q}\setminus\ker\mathcal W$ 分解为域内与边界两部分：先看域内部分，$\mathcal W^\Omega=-\nabla\cdot$ 为散度算子，作用于二阶张量多项式空间 $Q^{n_q}$（维数 $2n_q$）上，其像空间中的多项式比 $Q^{n_q}$ 低一阶；再看边界部分，利用迹算子不改变像空间维数的性质。合并得右端维数的综合估计
-% 待补：dim(Im W_Ω)、dim(Q^{n_q}\setminus\ker W_{Γ_q}T_{Γ_q}) 与综合界（⌊⌋/⌈⌉ 与 ⟨·⟩ 记号）
-% 将左右两端维数代入必要性条件，并注意到边界自由度远小于域内自由度，可得
-% 待补：2n_q ≤ ⟨⌊[n_q]⌋-1⟩
+右端维数方面，$\ker\mathcal W=\ker\mathcal W^\Omega\cap\ker\mathcal W^{\Gamma_q}\mathcal T^{\Gamma_q}$。由 De Morgan 定理和 Grassmann 定理，将 $Q_{n_q}\setminus\ker\mathcal W$ 分解为域内与边界两部分：先看域内部分，$\mathcal W^\Omega=-\nabla\cdot$ 为散度算子，作用于二阶张量多项式空间 $Q_{n_q}$（维数 $2n_q$）上，其像空间中的多项式比 $Q_{n_q}$ 低一阶；再看边界部分，利用迹算子不改变像空间维数的性质。合并得右端维数的综合估计
+由域内算子的像空间维数与完备多项式空间的计数关系，其维数由完备多项式空间的单项式个数给出：
+\begin{equation}
+    \bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle
+    \leq \dim\bigl(\mathrm{Im}\mathcal W^{\Omega}\bigr)
+    \leq \bigl\langle\lceil[n_q]\rceil-1\bigr\rangle
+    \label{eq:dim-W-omega}
+\end{equation}
+其中 $\lfloor\bullet\rfloor$ 与 $\lceil\bullet\rceil$ 分别为下取整与上取整函数。又因边界自由度远小于域内自由度，故必要性条件最终给出挠度节点数的上界
+\begin{equation}
+    n_w \leq \bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle
+    \label{eq:upper-bound-w}
+\end{equation}
 利用 $n_q$ 与 $[n_q]$ 的关系 $n_q=\langle[n_q]\rangle=([n_q]+1)([n_q]+2)/2$，最终得到剪切应力约束的最优约束比
 \begin{equation}
     n_q \leq n_\varphi
@@ -393,23 +402,23 @@
 \end{equation}
 其中 $\mathcal T^w:W\times\Phi\to W|_{\Gamma_w}$ 为迹算子。将该算子代入上文 LBB 估计式，得
 \begin{equation}
-    \beta_\gamma \leq \inf_{U'\subset W^{n_w}\times\Phi^{n_\varphi}\setminus\ker\mathcal Q_h \mathcal I_h^{u}}\ \sup_{u\in U'}
+    \beta_\gamma \leq \inf_{U'\subset W_{n_w}\times\Phi_{n_\varphi}\setminus\ker\mathcal Q_h \mathcal I_h^{u}}\ \sup_{u\in U'}
     \frac{\| \mathcal Q u\|_Q}{\| u\|_{W\times\Phi}} + O(h)
     \label{eq:betagamma-estimate}
 \end{equation}
 于是LBB条件成立的必要条件是
 \begin{equation}
-    \dim\bigl(W^{n_w}\times\Phi^{n_\varphi}\setminus\ker\mathcal Q_h \mathcal I_h^{u}\bigr)
-    \leq \dim\bigl(W^{n_w}\times\Phi^{n_\varphi}\setminus\ker\mathcal Q\bigr)
+    \dim\bigl(W_{n_w}\times\Phi_{n_\varphi}\setminus\ker\mathcal Q_h \mathcal I_h^{u}\bigr)
+    \leq \dim\bigl(W_{n_w}\times\Phi_{n_\varphi}\setminus\ker\mathcal Q\bigr)
     \label{eq:nec-dim-strain}
 \end{equation}
 左端维数方面，同样有
 \begin{equation}
-    \dim\bigl(W^{n_w}\times\Phi^{n_\varphi}\setminus\ker\mathcal Q_h \mathcal I_h^{u}\bigr)
+    \dim\bigl(W_{n_w}\times\Phi_{n_\varphi}\setminus\ker\mathcal Q_h \mathcal I_h^{u}\bigr)
     = \dim(\mathrm{Im}\mathcal Q_h) = \dim Q^{h} = 2n_q
     \label{eq:lhs-dim-strain}
 \end{equation}
-右端维数方面，$\ker\mathcal Q=\ker\mathcal Q^\Omega\cap\ker\mathcal Q^{\Gamma_w}\mathcal T^w$，同样分解为域内与边界两部分。先看域内部分：$\ker\mathcal Q^\Omega$ 满足 $\nabla w=\varphi$，即 $w$ 比 $\varphi$ 高一阶，由 $W^{n_w}\times\Phi^{n_\varphi}$ 的单项式基展开可得 $\dim\ker\mathcal Q^\Omega=\min(n_w,n_s)$，其中 $n_s$ 为比 $\Phi^{n_\varphi}$ 高一阶的单项式个数；再看边界部分，$\ker\mathcal Q^{\Gamma_w}=\emptyset$（$\mathcal Q^{\Gamma_w}=-\boldsymbol n$ 无非零核）。合并得右端维数的综合估计
+右端维数方面，$\ker\mathcal Q=\ker\mathcal Q^\Omega\cap\ker\mathcal Q^{\Gamma_w}\mathcal T^w$，同样分解为域内与边界两部分。先看域内部分：$\ker\mathcal Q^\Omega$ 满足 $\nabla w=\varphi$，即 $w$ 比 $\varphi$ 高一阶，由 $W_{n_w}\times\Phi_{n_\varphi}$ 的单项式基展开可得 $\dim\ker\mathcal Q^\Omega=\min(n_w,n_s)$，其中 $n_s$ 为比 $\Phi_{n_\varphi}$ 高一阶的单项式个数；再看边界部分，$\ker\mathcal Q^{\Gamma_w}=\emptyset$（$\mathcal Q^{\Gamma_w}=-\boldsymbol n$ 无非零核）。合并得右端维数的综合估计
 % 待补：基展开、dim ker、n_s 界、边界维数与综合界
 % 将左右两端维数代入必要性条件，并注意到边界自由度远小于域内自由度，可得
 % 待补：2n_q ≤ n_w+2n_φ-min(n_w,n_s)
