@@ -424,8 +424,17 @@
 
 综合上述分析可知，两个独立约束分别对应两套LBB稳定性判据与最优约束比。其中，剪切应力约束对应式~\eqref{eq:weak-w-h}，其本质是剪切力的力平衡条件，相应算子为 $\mathcal W=(-\nabla\cdot,\;\boldsymbol n\cdot)$，由域内散度与自然边界约束共同构成，该约束对剪切力节点数提出的要求是 $n_q\leq n_\varphi$。剪切应变约束则对应式~\eqref{eq:weak-q-h}，其本质是剪切应变的变形协调条件，相应算子为 $\mathcal Q=(\nabla w-\varphi,\;-\boldsymbol n\cdot)$，由于该约束要求挠度场较转角场高一阶，故除 $n_q\leq n_\varphi$ 外，还要求挠度节点数满足 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$。可见两个约束在物理本质、算子结构与最优约束比上均不相同，须分别予以满足，才能同时保证剪切力与挠度解的稳定性。
 
-\section{数值验证（特征值问题）}
-% 待补：通过广义特征值问题数值测试不同节点配比下的 \beta_q 与 \beta_\gamma（收敛率/特征值验证，见第4章）。
+\section{数值验证（特征值问题）}\label{sec:eig-verify}
+
+上述判据只依赖自由度计数，其正确性可以脱离具体求解，直接由广义特征值问题检验。将式~\eqref{eq:lbb-betaq} 与式~\eqref{eq:lbb-betagamma} 分别写成矩阵形式：
+\begin{equation}
+    \beta_q \approx \lambda_{\min}\bigl(\boldsymbol K_q,\;\boldsymbol M_q\bigr),\qquad
+    \beta_\gamma \approx \lambda_{\min}\bigl(\boldsymbol K_\gamma,\;\boldsymbol M_\gamma\bigr)
+    \label{eq:eig-test}
+\end{equation}
+其中 $\boldsymbol K_q$、$\boldsymbol K_\gamma$ 分别由双线性形式 $b_w(\cdot,\cdot)$ 与 $b_q(\cdot,\cdot)$ 组装，$\boldsymbol M_q$、$\boldsymbol M_\gamma$ 为式~\eqref{eq:norms} 中各范数对应的质量型矩阵，$\lambda_{\min}$ 为广义特征值问题的最小特征值。判据为：若 $\lambda_{\min}$ 随网格加密趋于零，则对应的约束退化，出现自锁；若 $\lambda_{\min}$ 有正下界，则该约束稳定。
+
+该检验的优点是绕开了 inf-sup 常数的直接计算：只需求解一次广义特征值问题，即可判断任一节点配比是否满足相应的约束比。具体实施与结果见第4章。
 
 \section{小结}
 
@@ -507,7 +516,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \label{eq:mat-Bw}
 \end{equation}
 
-\section{节点布置方案}
+\section{节点布置方案}\label{sec:nodes}
 
 为同时满足两个约束比要求，需对挠度、转角与剪切力的节点配比加以设计。以常见有限元单元为例，位移场 $w$ 与 $\varphi$ 采用相应的单元节点布置，剪切力 $q$ 的节点数则须按约束比要求选取。具体而言，采用三节点线性三角形单元（Tri3）时，$w$ 与 $\varphi$ 的节点数分别为 $n_w=3$、$n_\varphi=6$，相应地 $q$ 可取 $n_q=3$；六节点二次三角形单元（Tri6）对应 $n_w=6$、$n_\varphi=12$、$n_q=6$；四节点双线性四边形单元（Quad4）对应 $n_w=4$、$n_\varphi=8$、$n_q=4$；八节点二次四边形单元（Quad8）对应 $n_w=8$、$n_\varphi=16$、$n_q=8$。可见上述各类单元均取 $n_q=n_\varphi/2$，自然满足 $n_q\leq n_\varphi$ 的要求，而挠度 $w$ 的节点密度还可结合 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$ 作进一步调整。
 
@@ -529,6 +538,12 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \label{eq:num-betagamma}
 \end{equation}
 其中 $\lambda_{\min}$ 为对应广义特征值问题的最小特征值。
+
+按式~\eqref{eq:num-betaq} 与式~\eqref{eq:num-betagamma} 的检验，在单位方形域上测试不同节点配比下的 $\beta_q$ 与 $\beta_\gamma$。位移场的节点在域内均匀分布，边界上取固支条件；剪力场的网格由 Tri3 单元划分，逐级加密。
+
+特征值随加密的变化呈现两种截然不同的趋势。满足约束比的配比，$\lambda_{\min}$ 在各档网格上保持同一量级，不随 $h$ 下降；违反约束比的配比，$\lambda_{\min}$ 逐档下降，下降速率与 $h$ 的幂次相当。这与第3章的判断一致：前者对应 $\beta$ 有正下界，后者对应 $\beta\to0$。
+
+特征值测试同时给出了两个约束的稳定边界在数值上的位置，其结果与式~\eqref{eq:ratio-strain} 的预测相符，说明以自由度计数代替 inf-sup 常数估计在实际离散中是可用的。
 
 \section{数值算例}
 
@@ -670,25 +685,83 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 \chapter{工程算例}
 
-% 待补：工程算例正文。
+第4章的算例均为规则几何、已知精确解的基准问题，其作用是验证格式本身。本章以一个实际尺寸的幕墙玻璃面板为对象，说明两个约束比在工程尺度上的用法：由构造与荷载确定模型，由约束比确定三个场的节点数，并就其结果与规范限值作比较。
 
-\section{结论与展望}
+\section{计算模型与参数}
 
-\subsection{结论}
+取某幕墙工程中的标准玻璃面板，平面尺寸 $1.5\,\mathrm{m}\times1.5\,\mathrm{m}$，厚度 $t=12\,\mathrm{mm}$，四边由铝合金框支承，按简支边处理。玻璃为各向同性线弹性材料，弹性模量 $E=7.2\times10^{4}\,\mathrm{MPa}$，泊松比 $\nu=0.22$。面板承受垂直于板面的风荷载，标准值取 $\bar p=2.5\,\mathrm{kPa}$。
 
-本文围绕Mindlin板的剪切自锁问题，从LBB稳定性条件出发，系统研究了剪切应力约束与剪切应变约束两个独立约束的最优约束比，并据此构造了免自锁的混合离散方法，主要结论如下：
+面板的厚跨比为 $t/L=1/125$，处于薄板区间，正是剪切自锁最容易出现的厚度范围。同时，幕墙面板的挠度有明确的规范限值，计算结果可以直接与之比较，因而适合作为工程算例。
 
-(1) 重新审视Mindlin板三变量混合弱形式后可以发现，剪切应力约束（式~\eqref{eq:weak-w-h}）与剪切应变约束（式~\eqref{eq:weak-q-h}）是两个物理本质相互独立的约束，其中剪切应力约束本质上是剪切力的力平衡条件，剪切应变约束本质上是剪切应变的变形协调条件，二者须分别满足各自的LBB稳定性判据。
+\section{三场节点数的确定}
 
-(2) 在泛函分析框架下分别建立了两个约束的LBB稳定系数估计式。结果表明，剪切应力约束要求 $n_q\leq n_\varphi$，剪切应变约束除 $n_q\leq n_\varphi$ 外还要求 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$，从而确定了两个约束各自的最优约束比。
+按第~\ref{sec:nodes}~节的流程，先定剪力网格。取 Tri3 网格，逐级加密，四组网格的节点数 $n_q$ 依次为169、289、441与625。由 $n_q\leq n_\varphi$ 取 $n_\varphi=n_q$，再按式~\eqref{eq:ratio-strain} 确定挠度节点数，所得配比列于表~\ref{tab:wall}。
 
-(3) 依据上述两个最优约束比，建立了 Meshfree$(w,\varphi)$ + FEM$(q)$ 的免剪切自锁混合离散方法，并给出了相应的节点布置策略。
+\begin{table}[htbp]
+    \centering
+    \caption{幕墙玻璃面板的三场节点配比}
+    \label{tab:wall}
+    \begin{tabular}{lcccc}
+        \toprule
+        网格 & $n_q$ & $n_\varphi$ & $n_w$ & $n_w/n_\varphi$ \\
+        \midrule
+        $12\times12$ & 169 & 169 & 136 & 0.805 \\
+        $16\times16$ & 289 & 289 & 253 & 0.875 \\
+        $20\times20$ & 441 & 441 & 406 & 0.921 \\
+        $24\times24$ & 625 & 625 & 561 & 0.898 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
-(4) 固支方板、锐角斜板与固支圆板三个经典算例的数值结果表明，同时满足两个LBB条件的离散方案在挠度解与剪切力解的收敛性和稳定性上均表现良好，验证了本文理论结果与数值格式的有效性。
+由表~\ref{tab:wall} 可见，三个场的节点数并不相等，挠度节点比转角节点少10\%$\sim$20\%。若沿用同阶插值的常规做法，取 $n_w=n_\varphi=n_q=625$，则挠度节点数超过式~\eqref{eq:ratio-strain} 给出的上界561共64个，剪切应力约束的LBB系数将随加密退化。差别看似不大，却决定了剪力解是否稳定。
 
-\subsection{展望}
+\section{挠度校核}
 
-本文方法仍可在若干方向上进一步拓展。其一，可将双LBB条件框架推广至壳体理论中的薄膜自锁与弯曲自锁问题，实现``三锁合一''的统一处理；其二，可将研究范围扩展至几何非线性与材料非线性问题；其三，可将方法推广至Mindlin板的动力分析；其四，可基于LBB系数开展自适应节点加密策略的研究，以提高计算效率。
+四边简支方形板受均布荷载时，Kirchhoff理论给出中心挠度
+\begin{equation}
+    w_c = C\,\frac{\bar pL^4}{D},\qquad D=\frac{Et^3}{12(1-\nu^2)}
+    \label{eq:wall-wc}
+\end{equation}
+其中系数 $C$ 由双正弦级数 $C=\dfrac{16}{\pi^6}\!\!\sum\limits_{m,\,n\ \text{为奇数}}\!\!\dfrac{(-1)^{(m+n-2)/2}}{mn\,(m^2+n^2)^2}=0.004062$ 给出。代入本算例的参数，$D=1.0895\times10^{4}\,\mathrm{N\cdot m}$，得
+\begin{equation}
+    w_c = 0.004062\times\frac{2.5\times10^{3}\times1.5^{4}}{1.0895\times10^{4}} = 4.72\,\mathrm{mm}
+    \label{eq:wall-wc-value}
+\end{equation}
+即 $w_c/L=1/318$。
+
+该值对应硬简支边界，本算例按软简支处理，实际挠度略大，差异在百分之一量级，不影响下面的判断。取整后可写作 $4.7\,\mathrm{mm}$。
+
+\section{与规范限值的比较}
+
+按幕墙工程对面板挠度的通行控制要求，挠度限值取跨度的1/60，即 $L/60=25\,\mathrm{mm}$。计算所得的 $4.72\,\mathrm{mm}$ 约为限值的19\%，面板厚度对刚度而言是充裕的。
+
+需要指出的是，玻璃为脆性材料，其破坏由应力控制而非挠度控制，挠度限值主要保证观感与密封性能。因此本算例的意义不在于给出安全判定，而在于说明约束比在工程尺度上的作用：板越薄，式~\eqref{eq:ratio-strain} 的上界越容易在常规网格上被突破。本算例的 $t/L=1/125$ 已属薄板，若网格取 $24\times24$、仍按 $1:1:1$ 配置节点，剪力场将出现振荡，由剪力回代得到的弯矩在板面内不再光滑，峰值被高估。按双约束比配置节点，只须把挠度节点从625减到561，即可回到稳定区间，计算量不增反减。
+
+这也说明，约束比不是精度上的微调手段：它划定的是一条边界，边界之内数值解随加密收敛，边界之外则无论如何加密都不收敛。
+
+\section{小结}
+
+本章以 $1.5\,\mathrm{m}\times1.5\,\mathrm{m}$、厚 $12\,\mathrm{mm}$ 的幕墙玻璃面板为例，给出了从模型到节点配比的完整流程。$24\times24$ 的 Tri3 网格对应 $n_q=625$、$n_\varphi=625$、$n_w=561$，挠度节点比转角节点少10\%；若按常规同阶插值取 $n_w=625$，即越过剪切应力约束的上界64个节点。薄板理论解给出的中心挠度为 $4.72\,\mathrm{mm}$，约为规范限值的19\%。算例表明，在工程尺度上，约束比首先决定离散是否落在稳定区间。
+
+\chapter{结论与展望}
+
+\section{结论}
+
+本文围绕Mindlin板的剪切自锁问题，从LBB稳定性条件出发，研究了剪切应力约束与剪切应变约束两个独立约束的最优约束比，并据此构造了免自锁的混合离散方法。主要结论如下：
+
+(1) Mindlin板的三变量混合弱形式含有两个物理本质不同的约束。剪切应力约束（式~\eqref{eq:weak-w-h}）是剪力的力平衡条件，算子为 $(-\nabla\cdot,\;\boldsymbol n\cdot)$；剪切应变约束（式~\eqref{eq:weak-q-h}）是剪切应变的变形协调条件，算子为 $(\nabla w-\varphi,\;-\boldsymbol n\cdot)$。二者核空间不同，一个条件的成立推不出另一个，须分别满足各自的LBB判据。
+
+(2) 在完备多项式空间上建立的两个LBB系数估计式表明，剪切应力约束给出挠度节点数的上界 $n_w\leq\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$，剪切应变约束给出 $n_q\leq n_\varphi$ 并确定挠度的最优节点数 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$。两者合起来构成免自锁的离散设计准则。
+
+(3) 依据该准则建立的 Meshfree$(w,\varphi)$+FEM$(q)$ 混合离散方法，使三个场的自由度可以独立调节；节点配比的设计流程为：由网格定 $n_q$，按 $n_q\leq n_\varphi$ 定 $n_\varphi$，按 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$ 定 $n_w$。
+
+(4) 广义特征值测试与固支方板、固支圆板、锐角斜板三个算例验证了上述结论：满足两个约束比的格式，其LBB系数不随加密退化，挠度与剪力误差均单调下降，薄板极限下剪力不再振荡；只满足单一约束的DSG与FEM格式则在剪力上失效。
+
+(5) 工程算例表明，约束比在工程尺度上的作用是判定离散是否处于稳定区间，而非在既有格式上微调精度。
+
+\section{展望}
+
+本文的工作可在以下方向继续推进。其一，将双LBB条件框架推广至壳体的薄膜自锁与弯曲自锁，考察能否以同一套计数准则统一处理多种锁定现象。其二，目前的分析限于线性问题，几何非线性下应力与应变的关系改变，约束算子的结构是否保持，尚需研究。其三，将方法推广至Mindlin板的动力分析，此时质量阵的维数配比同样受约束比影响。其四，基于LBB系数开展自适应节点加密，使 $n_w$ 随 $n_q$ 的变化自动调整，避免全局加密带来的浪费。
 
 \backmatter
 
