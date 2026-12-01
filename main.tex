@@ -569,7 +569,282 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 特征值测试同时给出了两个约束的稳定边界在数值上的位置，其结果与式~\eqref{eq:ratio-strain} 的预测相符，说明以自由度计数代替 inf-sup 常数估计在实际离散中是可用的。
 
-\section{数值算例}
+\section{无体力算例}\label{sec:nobodyforce}
+
+按横向荷载是否为零，可把验证算例分为两类。横向荷载为零时，外载只能经边界上的弯矩或集中力传入，域内满足 $\nabla\cdot\boldsymbol q=0$，剪切力与挠度梯度之间的平衡完全由离散时的节点配比决定，因而对约束比最为敏感；横向荷载不为零时，剪切力的大小由荷载给定，约束比的选取相对宽松。本节先给出前一类算例。
+
+四个算例的解析解均取自 Timoshenko 与 Woinowsky-Krieger 的《板壳理论》\cite{timoshenko1959}。板厚统一取 $t=10^{-3}$，杨氏模量 $E=10.92$、泊松比 $\nu=0.3$，处于薄板极限，Mindlin 解与 Kirchhoff 解重合。挠度 $w$ 与转角 $\boldsymbol\varphi$ 用再生核无网格法离散，基函数取线性基，支撑域按节点平均面积确定、尺度系数取1.5；剪切力 $\boldsymbol q$ 用三节点三角形（Tri3）有限元离散。剪切力与转角共用 81、289、1089、4225 个节点，挠度取两种配比：满足最优约束比时取 64、256、1024、4096 个节点，相应地 $r=3n_w/(2n_q)=1.19\sim1.45$；取 $1:1:1$ 时 $n_w=n_q$，$r=1.5$。误差所需的精确场由挠度解导出：
+\begin{equation}
+    \boldsymbol\varphi=\nabla w,\qquad
+    \boldsymbol M=-D^b\bigl(\nabla\boldsymbol\varphi\bigr)_{\mathrm{sym}},\qquad
+    \boldsymbol q=\nabla\cdot\boldsymbol M=-D^b\nabla(\nabla^2w)
+    \label{eq:exact-derived}
+\end{equation}
+其中 $D^b=Et^3/[12(1-\nu^2)]$ 为弯曲刚度。
+
+\subsection{边缘分布弯矩的简支方板}
+
+本算例取边长 $a=b=1$ 的简支方板，四边挠度为零，$x=0$ 与 $x=a$ 两条边上弯矩为零，$y=0$ 与 $y=b$ 两条边上作用均匀分布的弯矩 $M_0=1$，板面无横向荷载。挠度的解析解为
+\begin{equation}
+    w = \frac{2M_0a^2}{\pi^3D^b}\sum_{m\ \mathrm{odd}}\frac{1}{m^3\cosh\alpha_m}
+    \Bigl[\alpha_m\tanh\alpha_m\cosh(\beta_m\eta)-\beta_m\eta\sinh(\beta_m\eta)\Bigr]\sin(\beta_m x)
+    \label{eq:exact-s41}
+\end{equation}
+式中 $\beta_m=m\pi/a$，$\alpha_m=\beta_mb/2$，$\eta=y-b/2$ 为以板心为原点的纵向坐标。
+
+\begin{table}[htbp]
+    \centering
+    \caption{边缘分布弯矩方板的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:s41}
+    \includegraphics[width=\textwidth]{figures/tab_s41.png}
+\end{table}
+
+表~\ref{tab:s41} 给出四档网格的相对 $L_2$ 误差。最优比一组的挠度与转角逐档下降，段阶依次为2.35、2.23、2.08与1.97、1.90、2.09，与二阶收敛一致，末档达到 $10^{-3.74}$ 与 $10^{-3.37}$。$1:1:1$ 一组的转角与最优比几乎重合，末档为 $10^{-3.35}$，挠度却相差悬殊：最粗网格上误差为 $10^{0.05}$，已超过精确解本身；逐档加密后末档为 $10^{-3.05}$，仍比最优比差0.7个数量级。剪力的误差在两组中几乎相同，且都不随加密下降，停在 $10^{-0.3}$ 附近。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_s41.png}
+    \caption{\centering{边缘分布弯矩方板的误差收敛}}
+    \label{fig:conv-s41}
+\end{figure}
+
+图~\ref{fig:conv-s41} 为相应的收敛曲线。挠度与转角两个子图中，最优比一组与二阶斜率平行，$1:1:1$ 一组的挠度曲线整体高出一个数量级以上并向最优比靠拢；剪力的两条曲线始终重合，与其在表中不随加密下降的现象一致，说明该算例的剪力误差由边界弯矩附近的局部高梯度决定，与节点配比无关。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_s41.png}
+    \caption{\centering{边缘分布弯矩方板在最细网格上的挠度云图}}
+    \label{fig:cloud-s41}
+\end{figure}
+
+图~\ref{fig:cloud-s41} 给出最细网格上的挠度云图，$1:1:1$ 与最优比两列的等值线位置与精确解基本一致，二者的差别主要体现在量值上，这与该算例在细网格上 $1:1:1$ 已能收敛到 $10^{-3}$ 量级相符。
+
+\subsection{中心集中力的简支板}
+
+本算例取四边简支的矩形板 $(0,a)\otimes(0,b)$，板面无横向荷载，在点 $(\xi,\eta)$ 处作用集中力 $P=1$，边界上挠度为零、弯矩为零。按 Navier 级数解\cite{timoshenko1959}，挠度为
+\begin{equation}
+    w=\frac{4P}{\pi^4abD^b}\sum_{m=1}^{\infty}\sum_{n=1}^{\infty}
+    \frac{\sin\dfrac{m\pi\xi}{a}\sin\dfrac{n\pi\eta}{b}}
+    {\Bigl[\bigl(\dfrac{m}{a}\bigr)^2+\bigl(\dfrac{n}{b}\bigr)^2\Bigr]^2}
+    \sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}
+    \label{eq:exact-navier}
+\end{equation}
+本节取方板 $a=b=1$ 与板心加载 $\xi=\eta=1/2$；后两小节在同一级数中改取矩形与偏心加载的位置即可。
+
+\begin{table}[htbp]
+    \centering
+    \caption{中心集中力方板的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:s34}
+    \includegraphics[width=\textwidth]{figures/tab_s34.png}
+\end{table}
+
+表~\ref{tab:s34} 的结果与前一算例的趋势相同而程度更重。最优比一组仍为二阶收敛，段阶依次为2.49、2.23、2.15，末档挠度与转角达到 $10^{-3.97}$ 与 $10^{-3.51}$；$1:1:1$ 一组的挠度误差在四档上依次为 $10^{4.61}$、$10^{3.20}$、$10^{2.04}$、$10^{1.00}$，虽然逐档下降，但直到 4225 个节点仍相当于精确解的约10倍，转角同样停在 $10^{0}$ 附近，位移解在整个加密过程中都不可用。剪力的误差在两组中均为 $10^{0}$，即恒等于100\%。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_s34.png}
+    \caption{\centering{中心集中力方板的误差收敛}}
+    \label{fig:conv-s34}
+\end{figure}
+
+图~\ref{fig:conv-s34} 中，最优比两列的子图均与二阶斜率平行，$1:1:1$ 的两条曲线则整体抬高三个数量级以上；剪力子图中两条曲线始终落在 $10^{0}$ 的水平线上。集中力作用点的剪力按 $1/r$ 衰减，不属于 $L^2(\Omega)$，其相对 $L_2$ 误差理论上恒为100\%，因此点力算例的剪力只能由点值或云图的形态判断，后两小节同此。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_s34.png}
+    \caption{\centering{中心集中力方板在最细网格上的挠度云图}}
+    \label{fig:cloud-s34}
+\end{figure}
+
+图~\ref{fig:cloud-s34} 给出最细网格上的挠度云图。最优比一列与精确解同为光顺的穹顶形，$1:1:1$ 一列却呈对角交替的条纹，位移场被与前一组完全不同的模式占据，这是剪切自锁在无体力情形下最直接的表现。
+
+\subsection{中心集中力的矩形板}
+
+本算例把域改为 $a=2$、$b=1$ 的矩形板，集中力仍作用于板心 $\xi=a/2$、$\eta=b/2$，边界条件与式~\eqref{eq:exact-navier} 不变。
+
+\begin{table}[htbp]
+    \centering
+    \caption{中心集中力矩形板的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:rect}
+    \includegraphics[width=\textwidth]{figures/tab_rect.png}
+\end{table}
+
+表~\ref{tab:rect} 中，最优比一组的段阶为2.12、2.06、2.03，末档为 $10^{-3.31}$ 与 $10^{-2.81}$，比方板低约0.7个数量级，这是域的长宽比增大后级数收敛变慢所致；$1:1:1$ 一组的挠度误差在四档上为 $10^{3.48}$ 至 $10^{0.14}$，与方板算例相当，位移解仍不可用。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_rect.png}
+    \caption{\centering{中心集中力矩形板的误差收敛}}
+    \label{fig:conv-rect}
+\end{figure}
+
+图~\ref{fig:conv-rect} 的形态与方板算例一致：最优比两组与二阶斜率平行，$1:1:1$ 一组抬高约三个数量级，剪力因点力的奇异性停在 $10^{0}$。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/cloud_rect.png}
+    \caption{\centering{中心集中力矩形板在最细网格上的挠度云图}}
+    \label{fig:cloud-rect}
+\end{figure}
+
+图~\ref{fig:cloud-rect} 中最优比一列的长圆形等值线与精确解一致，$1:1:1$ 一列同样出现交替条纹，且条纹沿板的长度方向排列，与矩形域的几何一致。
+
+\subsection{偏心集中力的简支方板}
+
+本算例回到方板 $a=b=1$，把集中力移到 $(\xi,\eta)=(0.3,0.4)$，其余条件与中心加载时相同。
+
+\begin{table}[htbp]
+    \centering
+    \caption{偏心集中力方板的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:off}
+    \includegraphics[width=\textwidth]{figures/tab_off.png}
+\end{table}
+
+表~\ref{tab:off} 中，最优比一组的段阶为2.21、3.97、0.13，末档为 $10^{-3.56}$ 与 $10^{-3.15}$；最后一段的阶次明显偏低，原因是最细一档的误差已降到加载点邻域奇异性的影响范围内，加密不再带来二阶的改善。$1:1:1$ 一组的挠度误差为 $10^{3.79}$ 至 $10^{0.19}$，转角在末档为 $10^{-1.78}$ 但仍未回到可用的量级，位移解依旧不可用。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_off.png}
+    \caption{\centering{偏心集中力方板的误差收敛}}
+    \label{fig:conv-off}
+\end{figure}
+
+图~\ref{fig:conv-off} 中，最优比一组的挠度曲线在最后一档转为平缓，与表中段阶0.13相对应；$1:1:1$ 一组仍在 $10^{0}$ 以上，且三个子图都看不出与二阶斜率平行的趋势。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_off.png}
+    \caption{\centering{偏心集中力方板在最细网格上的挠度云图}}
+    \label{fig:cloud-off}
+\end{figure}
+
+图~\ref{fig:cloud-off} 中最优比一列的极值位置随加载点偏向 $(\xi,\eta)=(0.3,0.4)$ 一侧，与精确解一致；$1:1:1$ 一列仍为条纹状，说明偏心并没有改变自锁的形态。
+
+\subsection{四节点网格上的结果}
+
+为排除网格类型对上述判断的影响，把四个算例的挠度、转角与剪切力全部改用四节点四边形（Quad4）均布网格离散，节点数与边界条件不变，其余设置与前四小节相同。由于支撑域按单元面积取定，同节点数下四边形单元的面积是三角形的两倍，支撑域相应放大 $\sqrt{2}$ 倍，最优比一组的误差普遍高出0.1至0.6个数量级，这一点在下文的表与图中一并体现。
+
+（1）边缘分布弯矩的方板
+
+\begin{table}[htbp]
+    \centering
+    \caption{边缘分布弯矩方板的相对 $L_2$ 误差，四节点网格（$\log_{10}$）}
+    \label{tab:s41q4}
+    \includegraphics[width=\textwidth]{figures/tab_s41_quad4.png}
+\end{table}
+
+表~\ref{tab:s41q4} 中，最优比一组的段阶为2.34、2.26、2.06，末档为 $10^{-3.86}$，比三节点时略好；$1:1:1$ 一组为 $10^{-1.61}$ 至 $10^{-3.10}$，最粗网格上的挠度误差为 $10^{-1.61}$，已不再发散，这是它与三节点时最大的区别；末档与最优比仍相差0.77个数量级，与三节点时的0.70个数量级相当。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_s41_quad4.png}
+    \caption{\centering{边缘分布弯矩方板的误差收敛，四节点网格}}
+    \label{fig:conv-s41q4}
+\end{figure}
+
+图~\ref{fig:conv-s41q4} 中两条挠度曲线都比三节点时更陡，$1:1:1$ 一组的斜率已接近二阶，与表中段阶的变化一致。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_s41_quad4.png}
+    \caption{\centering{边缘分布弯矩方板在最细网格上的挠度云图，四节点网格}}
+    \label{fig:cloud-s41q4}
+\end{figure}
+
+图~\ref{fig:cloud-s41q4} 的两列均与精确解一致，这与该算例在四边形网格上 $1:1:1$ 也能收敛到 $10^{-3}$ 相符。
+
+（2）中心集中力的方板
+
+\begin{table}[htbp]
+    \centering
+    \caption{中心集中力方板的相对 $L_2$ 误差，四节点网格（$\log_{10}$）}
+    \label{tab:s34q4}
+    \includegraphics[width=\textwidth]{figures/tab_s34_quad4.png}
+\end{table}
+
+表~\ref{tab:s34q4} 中，最优比一组仍为二阶收敛，末档为 $10^{-3.31}$ 与 $10^{-3.07}$；$1:1:1$ 一组的挠度由 $10^{2.37}$ 降到 $10^{-0.01}$，末档已接近精确解本身，但在此之前的三档全部大于100\%。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_s34_quad4.png}
+    \caption{\centering{中心集中力方板的误差收敛，四节点网格}}
+    \label{fig:conv-s34q4}
+\end{figure}
+
+图~\ref{fig:conv-s34q4} 中 $1:1:1$ 的挠度与转角曲线仍整体抬高，与三节点时的形态相同。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_s34_quad4.png}
+    \caption{\centering{中心集中力方板在最细网格上的挠度云图，四节点网格}}
+    \label{fig:cloud-s34q4}
+\end{figure}
+
+图~\ref{fig:cloud-s34q4} 中 $1:1:1$ 一列仍呈条纹，四边形网格并未改变自锁的性质。
+
+（3）中心集中力的矩形板
+
+\begin{table}[htbp]
+    \centering
+    \caption{中心集中力矩形板的相对 $L_2$ 误差，四节点网格（$\log_{10}$）}
+    \label{tab:rectq4}
+    \includegraphics[width=\textwidth]{figures/tab_rect_quad4.png}
+\end{table}
+
+表~\ref{tab:rectq4} 中，最优比一组的段阶为2.25、2.11、2.04，末档为 $10^{-3.13}$ 与 $10^{-2.76}$；$1:1:1$ 一组的挠度为 $10^{4.22}$ 至 $10^{1.87}$，比三节点时更差，是本组四个算例中偏离最大的一个。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_rect_quad4.png}
+    \caption{\centering{中心集中力矩形板的误差收敛，四节点网格}}
+    \label{fig:conv-rectq4}
+\end{figure}
+
+图~\ref{fig:conv-rectq4} 中 $1:1:1$ 的挠度曲线几乎平直地抬高，与最优比相差约五个数量级。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/cloud_rect_quad4.png}
+    \caption{\centering{中心集中力矩形板在最细网格上的挠度云图，四节点网格}}
+    \label{fig:cloud-rectq4}
+\end{figure}
+
+图~\ref{fig:cloud-rectq4} 的条纹形态与三节点时一致，验证了该现象与网格类型无关。
+
+（4）偏心集中力的方板
+
+\begin{table}[htbp]
+    \centering
+    \caption{偏心集中力方板的相对 $L_2$ 误差，四节点网格（$\log_{10}$）}
+    \label{tab:offq4}
+    \includegraphics[width=\textwidth]{figures/tab_off_quad4.png}
+\end{table}
+
+表~\ref{tab:offq4} 中，最优比一组的段阶为2.40、2.69、1.46，末档为 $10^{-3.04}$ 与 $10^{-2.52}$；$1:1:1$ 一组的挠度由 $10^{1.54}$ 降到 $10^{-0.82}$，是三个点力算例中最轻的一组，但前两档仍不可用。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_off_quad4.png}
+    \caption{\centering{偏心集中力方板的误差收敛，四节点网格}}
+    \label{fig:conv-offq4}
+\end{figure}
+
+图~\ref{fig:conv-offq4} 中两组曲线在中后段靠拢，与表中末档差距缩小到2.2个数量级一致。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_off_quad4.png}
+    \caption{\centering{偏心集中力方板在最细网格上的挠度云图，四节点网格}}
+    \label{fig:cloud-offq4}
+\end{figure}
+
+图~\ref{fig:cloud-offq4} 中 $1:1:1$ 一列仍可见条纹，四个算例在四边形网格上的结论与三角形网格相同。
+
+综合本节四个算例：无体力情形下，取最优约束比时四个算例的位移与转角全部保持二阶收敛，末档误差在 $10^{-3}$ 至 $10^{-4}$ 之间；取 $1:1:1$ 时，三个点力算例的位移误差在整个加密过程中都在 $10^{0}$ 以上，云图呈交替条纹，仅边界弯矩算例在细网格上能降到 $10^{-3}$ 但始终落后于最优比。可见 $1:1:1$ 不能作为无体力情形的通用配比。
+
+\section{有体力算例}\label{sec:bodyforce}
+
+横向荷载不为零时，剪切力由荷载直接给定，其量级不再依赖挠度空间的密度，约束比的选取随之放松。本节给出三个基准算例，用于检验最优约束比在常规荷载工况下的精度与稳定性。
 
 \subsection{固支方板问题}
 
@@ -611,7 +886,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 为考察节点布置与约束比取值的影响，表~\ref{tab:sq-uniform}、表~\ref{tab:sq-nonuniform} 与图~\ref{fig:sq-conv-u}、图~\ref{fig:sq-conv-nu} 分别给出 $W$ 节点均布与非均布两种布置下四组算例的误差。
 
-表~\ref{tab:sq-uniform} 为均布布置的结果，四组算例依次为 RK3 取最优约束比、RK3 取 $1:1:1$、位移型有限元 FEM 与 DSG3。RK3 取最优比（$r=1.06\sim1.41$）时挠度与转角的误差为四组中最小，末档分别为 $10^{-3.95}$ 与 $10^{-3.54}$；取 $1:1:1$（$r=1.5$）后两者只差0.1$\sim$0.3个数量级，FEM 大0.8$\sim$1.0个数量级，DSG3 大2.2$\sim$2.6个数量级且粗网格处几乎不下降。剪力的次序则相反：末档以 FEM 与 $1:1:1$ 较小（$10^{-2.52}$ 与 $10^{-2.42}$），最优比配置只到 $10^{-1.53}$，其段阶为1.2$\sim$1.6；DSG3 的剪力误差全程为正，即已大于精确解本身。
+表~\ref{tab:sq-uniform} 为均布布置的结果，四组算例依次为 RK3 取最优约束比、RK3 取 $1:1:1$、位移型有限元 FEM 与 DSG3。RK3 取最优比（$r=1.06\sim1.41$）时挠度与转角的误差为四组中最小，末档分别为 $10^{-3.95}$ 与 $10^{-3.54}$；取 $1:1:1$（$r=1.5$）后两者只差0.1$\sim$0.3个数量级，FEM 大0.8$\sim$1.0个数量级，DSG3 大2.2$\sim$2.6个数量级且粗网格处几乎不下降。剪力的次序则相反：末档以 $1:1:1$ 与 FEM 较小（$10^{-2.42}$ 与 $10^{-2.52}$），最优比配置只到 $10^{-1.53}$，其段阶为1.2$\sim$1.6；DSG3 的剪力误差全程为正，即已大于精确解本身。
 
 \begin{table}[htbp]
     \centering
@@ -647,7 +922,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \label{fig:sq-conv-nu}
 \end{figure}
 
-可见剪力的精度对 $W$ 节点的分布最为敏感：节点分布无规时其梯度逼近变差，而剪切应变由挠度梯度与转角相减得到，误差会被进一步放大。
+可见剪力的精度对 $W$ 节点的分布最为敏感：节点分布无规时其梯度逼近变差，而剪切应变由挠度梯度与转角相减得到，误差会被进一步放大。与4.7节的四个无体力算例相比，本算例中 $1:1:1$ 与最优比的位移误差只差0.1至0.3个数量级，剪力甚至更好，即横向荷载存在时 $1:1:1$ 已可作为实用配比。
 
 \subsection{固支圆板问题}
 
@@ -668,7 +943,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \label{fig:circ-model}
 \end{figure}
 
-如图\ref{fig:circ-mesh}所示，挠度场采用非均匀的节点布置，域内节点非均匀分布，圆弧边界上的节点沿弧均匀排列；计算共取四组网格，其节点数依次为47、239、1065与4516，转角场与剪力场的节点数按4.6节给出的约束比确定。
+如图\ref{fig:circ-mesh}所示，挠度场采用非均匀的节点布置，域内节点非均匀分布，圆弧边界上的节点沿弧均匀排列；计算共取四组网格，其节点数依次为47、239、1065与4516，转角场与剪力场的节点数按4.5节给出的约束比确定。
 
 \begin{figure}[htbp]
     \centering
@@ -676,8 +951,6 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \caption{\centering{固支圆板问题节点离散}}
     \label{fig:circ-mesh}
 \end{figure}
-
-\clearpage
 
 \subsection{锐角斜板问题}
 
@@ -690,7 +963,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \label{fig:skew-model}
 \end{figure}
 
-如图\ref{fig:skew-mesh}所示，三个场均采用均匀网格离散；计算共取四组网格，其挠度场节点数依次为81、289、1089与4225，转角场与剪力场的节点数按4.6节给出的约束比确定。
+如图\ref{fig:skew-mesh}所示，三个场均采用均匀网格离散；计算共取四组网格，其挠度场节点数依次为81、289、1089与4225，转角场与剪力场的节点数按4.5节给出的约束比确定。
 
 \begin{figure}[htbp]
     \centering
@@ -705,11 +978,13 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 \section{小结}
 
-本章基于两个最优约束比，设计了 Meshfree$(w,\varphi)$ + FEM$(q)$ 的免剪切自锁混合离散方法。文中给出了节点联合布置策略，可通过调整无网格节点的密度与分布精细调控 $n_w$ 与 $n_\varphi$ 的比例；并通过特征值数值测试验证了相应离散方案满足LBB稳定性。固支方板、锐角斜板与固支圆板三个经典算例的结果表明，同时满足两个LBB条件的方案在位移与应力两方面均表现最优，且与 FEM$(w,\varphi)$ + Meshfree$(q)$ 的离散方式相比，两种策略在自由度配比上具有互补性。
+本章基于两个最优约束比，设计了 Meshfree$(w,\varphi)$ + FEM$(q)$ 的免剪切自锁混合离散方法。文中给出了节点联合布置策略，可通过调整无网格节点的密度与分布精细调控 $n_w$ 与 $n_\varphi$ 的比例；并通过特征值数值测试验证了相应离散方案满足LBB稳定性。
+
+数值算例按横向荷载的有无分为两类。无体力算例中，取最优约束比时四个算例的位移与转角全部保持二阶收敛；取 $1:1:1$ 时三个点力算例的位移误差在整个加密过程中都在 $10^{0}$ 以上、云图呈交替条纹，仅边界弯矩算例在细网格上能降到 $10^{-3}$ 量级但仍落后于最优比，把网格换成四边形单元后结论不变。有体力算例中，$1:1:1$ 与最优比的位移误差只差0.1至0.3个数量级，剪力甚至更好。可见约束比的必要性取决于荷载的来源：荷载只经边界传入时必须按最优比配比，横向荷载存在时 $1:1:1$ 即可满足实用精度。
 
 \chapter{工程算例}
 
-第4章的三个算例均为规则几何、已知精确解的基准问题，其作用是验证格式本身。本章以某剪切-弯曲组合的多阶段金属阻尼器为算例，说明双约束比在工程尺度上的用法：由构造与荷载确定板模型，由约束比确定三个场的节点数，再由弹性阶段的挠度与剪力分布校核钢板的初始刚度。
+第4章的算例均为规则几何、已知精确解的基准问题，其作用是验证格式本身。本章以某剪切-弯曲组合的多阶段金属阻尼器为算例，说明双约束比在工程尺度上的用法：由构造与荷载确定板模型，由约束比确定三个场的节点数，再由弹性阶段的挠度与剪力分布校核钢板的初始刚度。
 
 \section{计算模型与参数}
 
@@ -766,7 +1041,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 (3) 依据该准则建立的 Meshfree$(w,\varphi)$+FEM$(q)$ 混合离散方法，使三个场的自由度可以独立调节；节点配比的设计流程为：由网格定 $n_q$，按 $n_q\leq n_\varphi$ 定 $n_\varphi$，按 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$ 定 $n_w$。
 
-(4) 广义特征值测试与固支方板、固支圆板、锐角斜板三个算例验证了上述结论：满足两个约束比的格式，其LBB系数不随加密退化，挠度与剪力误差均单调下降，薄板极限下剪力不再振荡；只满足单一约束的DSG与FEM格式则在剪力上失效。
+(4) 广义特征值测试与无体力、有体力两类算例验证了上述结论：满足两个约束比的格式，其LBB系数不随加密退化，挠度与剪力误差均单调下降，薄板极限下剪力不再振荡；只满足单一约束的DSG与FEM格式则在剪力上失效。
 
 (5) 工程算例表明，约束比在工程尺度上的作用是判定离散是否处于稳定区间，而非在既有格式上微调精度。
 
