@@ -575,7 +575,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 四个算例的解析解均取自 Timoshenko 与 Woinowsky-Krieger 的《板壳理论》\cite{timoshenko1959}，其中后两个是该级数解在矩形域与偏心加载下的取法。板厚统一取 $t=10^{-3}$，杨氏模量 $E=10.92$、泊松比 $\nu=0.3$，处于薄板极限，Mindlin 解与 Kirchhoff 解重合。挠度 $w$ 与转角 $\boldsymbol\varphi$ 用再生核无网格法离散，基函数取线性基，支撑域按节点平均面积确定、尺度系数取1.5；剪切力 $\boldsymbol q$ 用有限元离散。剪切力与转角共用 81、289、1089、4225 个节点，挠度取两种配比：满足最优约束比时取 64、256、1024、4096 个节点，相应地 $r=3n_w/(2n_q)=1.19\sim1.45$；取 $1:1:1$ 时 $n_w=n_q$，$r=1.5$。
 
-为检验上述结论是否依赖网格类型，四个算例各做两套离散：一套以三节点三角形（Tri3）网格为背景，另一套以四节点四边形（Quad4）均布网格为背景，两套的节点数与边界条件相同，后者只把背景网格由三角形换成四边形。下文的表与收敛图中以 RK3 与 RK4 区分两套离散。由于支撑域按单元面积取定，同节点数下四边形单元的面积是三角形的两倍，RK4 的支撑域比 RK3 大 $\sqrt{2}$ 倍，其最优比一组的误差相应高出0.1至0.6个数量级，这一系统偏差不影响收敛阶的判断。误差所需的精确场由挠度解导出：
+为检验上述结论是否依赖网格类型，四个算例各做两套离散：一套以三节点三角形（Tri3）网格为背景，另一套以四节点四边形（Quad4）均布网格为背景，两套的节点数与边界条件相同，后者只把背景网格由三角形换成四边形。下文的表、收敛图与云图中以 RK3 与 RK4 区分两套离散。由于支撑域按单元面积取定，同节点数下四边形单元的面积是三角形的两倍，RK4 的支撑域比 RK3 大 $\sqrt{2}$ 倍，其最优比一组的误差相应高出0.1至0.6个数量级，这一系统偏差不影响收敛阶的判断。误差所需的精确场由挠度解导出：
 \begin{equation}
     \boldsymbol\varphi=\nabla w,\qquad
     \boldsymbol M=-D^b\bigl(\nabla\boldsymbol\varphi\bigr)_{\mathrm{sym}},\qquad
@@ -621,6 +621,16 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 图~\ref{fig:cloud-s41} 给出 RK3 最细网格上的挠度云图，$1:1:1$ 与最优比两列的等值线位置与精确解基本一致，二者的差别主要体现在量值上，这与该算例在细网格上 $1:1:1$ 已能收敛到 $10^{-3}$ 量级相符。
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_s41_quad4.png}
+    \caption{\centering{边缘分布弯矩方板在最细网格上的挠度云图，四节点网格}}
+    \label{fig:cloud-s41q4}
+\end{figure}
+
+图~\ref{fig:cloud-s41q4} 为同一算例改用四节点离散后的挠度云图，两列均与精确解一致，与该算例在四边形网格上 $1:1:1$ 也能收敛到 $10^{-3}$ 量级相符。
+
+
 \subsection{中心集中力的简支板}
 
 本算例取四边简支的矩形板 $(0,a)\otimes(0,b)$，板面不受横向分布荷载，在点 $(\xi,\eta)$ 处作用集中力 $P=1$，边界上挠度为零、弯矩为零。按 Navier 级数解\cite{timoshenko1959}，挠度为
@@ -660,6 +670,16 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 图~\ref{fig:cloud-s34} 给出 RK3 最细网格上的挠度云图。最优比一列与精确解同为光顺的穹顶形，$1:1:1$ 一列却呈对角交替的条纹，位移场被与前一组完全不同的模式占据，这是剪切自锁在 $\bar p\equiv0$ 时最直接的表现。
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_s34_quad4.png}
+    \caption{\centering{中心集中力方板在最细网格上的挠度云图，四节点网格}}
+    \label{fig:cloud-s34q4}
+\end{figure}
+
+图~\ref{fig:cloud-s34q4} 中 $1:1:1$ 一列仍呈对角条纹，与表中 RK4 的 $1:1:1$ 挠度误差直到最细网格仍为 $10^{-0.01}$ 相对应，说明四边形网格并未改变自锁的性质。
+
+
 \subsection{中心集中力的矩形板}
 
 本算例把域改为 $a=2$、$b=1$ 的矩形板，集中力仍作用于板心 $\xi=a/2$、$\eta=b/2$，边界条件与式~\eqref{eq:exact-navier} 不变。
@@ -691,6 +711,16 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 图~\ref{fig:cloud-rect} 中最优比一列的长圆形等值线与精确解一致，$1:1:1$ 一列同样出现交替条纹，且条纹沿板的长度方向排列，与矩形域的几何一致。
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_rect_quad4.png}
+    \caption{\centering{中心集中力矩形板在最细网格上的挠度云图，四节点网格}}
+    \label{fig:cloud-rectq4}
+\end{figure}
+
+图~\ref{fig:cloud-rectq4} 的条纹同样沿板的长度方向排列，与 RK3 的形态一致，可见网格类型不改变该现象。
+
+
 \subsection{偏心集中力的简支方板}
 
 本算例回到方板 $a=b=1$，把集中力移到 $(\xi,\eta)=(0.3,0.4)$，其余条件与中心加载时相同。
@@ -721,6 +751,16 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 \end{figure}
 
 图~\ref{fig:cloud-off} 中最优比一列的极值位置随加载点偏向 $(\xi,\eta)=(0.3,0.4)$ 一侧，与精确解一致；$1:1:1$ 一列仍为条纹状，说明偏心并没有改变自锁的形态。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/cloud_off_quad4.png}
+    \caption{\centering{偏心集中力方板在最细网格上的挠度云图，四节点网格}}
+    \label{fig:cloud-offq4}
+\end{figure}
+
+图~\ref{fig:cloud-offq4} 中 $1:1:1$ 一列的条纹比 RK3 更弱，与该算例在四边形网格上 $1:1:1$ 的末档误差在三个点力算例中最小相符。
+
 
 综合本节四个算例：$\bar p\equiv0$ 时，两套离散取最优约束比都能使位移与转角保持二阶收敛，末档误差在 $10^{-3.0}$ 至 $10^{-4.0}$ 之间；取 $1:1:1$ 时，三个点力算例的位移误差比最优比高2.2至5.0个数量级、云图呈交替条纹，仅边界弯矩算例在细网格上能降到 $10^{-3}$ 但始终落后0.7至0.8个数量级。可见 $1:1:1$ 不能作为 $\bar p\equiv0$ 时的通用配比，且这一判断与网格类型无关。
 
