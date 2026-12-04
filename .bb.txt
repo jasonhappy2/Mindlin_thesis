@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title></title>
+<meta name="Creator" content="LaTeX with hyperref"/>
+<meta name="Producer" content="xdvipdfmx (20220710)"/>
+<meta name="CreationDate" content="2026-12-04T10:11:26+08"/>
+</head>
+<body>
+<doc>
+  <page width="595.280000" height="841.890000">
+    <word xMin="186.492000" yMin="85.648173" xMax="196.952800" yMax="96.108973">第</word>
+    <word xMin="199.568000" yMin="87.384666" xMax="204.798400" yMax="96.893533">4</word>
+    <word xMin="207.414000" yMin="85.648173" xMax="217.874800" yMax="96.108973">章</word>
+    <word xMin="220.479539" yMin="85.648173" xMax="408.773939" yMax="96.108973">免剪切自锁的无网格有限元混合离散方法</word>
+    <word xMin="179.442000" yMin="115.796305" xMax="190.400900" yMax="126.755205">表</word>
+    <word xMin="193.141000" yMin="117.615482" xMax="206.839625" yMax="127.577122">4.1</word>
+    <word xMin="217.798000" yMin="115.796305" xMax="338.345900" yMax="126.755205">边缘分布弯矩方板的相对</word>
+    <word xMin="341.086000" yMin="117.604523" xMax="348.386819" yMax="127.336027">L</word>
+    <word xMin="348.387000" yMin="121.530187" xMax="352.462709" yMax="128.342213">2</word>
+    <word xMin="355.700000" yMin="115.796305" xMax="402.288776" yMax="126.755205">误差（log</word>
+    <word xMin="402.433000" yMin="122.497187" xMax="410.584417" yMax="129.309213">10</word>
+    <word xMin="411.082000" yMin="115.796305" xMax="422.040900" yMax="126.755205">）</word>
+    <word xMin="207.227000" yMin="558.023305" xMax="218.185900" yMax="568.982205">图</word>
+    <word xMin="220.925000" yMin="559.842482" xMax="234.623625" yMax="569.804122">4.1</word>
+    <word xMin="245.583000" yMin="558.023305" xMax="388.048700" yMax="568.982205">边缘分布弯矩方板的误差收敛</word>
+    <word xMin="90.709000" yMin="592.930483" xMax="449.305224" yMax="604.885683">果。挠度与转角两个子图中，两条最优比曲线与二阶斜率平行，两条</word>
+    <word xMin="452.280000" yMin="594.903091" xMax="458.133266" yMax="605.519309">1</word>
+    <word xMin="461.444856" yMin="594.903091" xMax="464.696671" yMax="605.519309">:</word>
+    <word xMin="468.020216" yMin="594.903091" xMax="473.873482" yMax="605.519309">1</word>
+    <word xMin="477.197028" yMin="594.903091" xMax="480.448842" yMax="605.519309">:</word>
+    <word xMin="483.772388" yMin="594.903091" xMax="489.625654" yMax="605.519309">1</word>
+    <word xMin="492.612000" yMin="592.930483" xMax="504.567200" yMax="604.885683">曲</word>
+    <word xMin="90.709000" yMin="612.855483" xMax="183.867373" yMax="624.810683">线整体抬高；RK3</word>
+    <word xMin="186.700000" yMin="612.855483" xMax="198.655200" yMax="624.810683">与</word>
+    <word xMin="201.486000" yMin="614.840046" xMax="224.069373" yMax="625.707323">RK4</word>
+    <word xMin="226.902000" yMin="612.855483" xMax="238.857200" yMax="624.810683">的</word>
+    <word xMin="241.688000" yMin="614.828091" xMax="247.541266" yMax="625.444309">1</word>
+    <word xMin="250.852856" yMin="614.828091" xMax="254.104671" yMax="625.444309">:</word>
+    <word xMin="257.428216" yMin="614.828091" xMax="263.281482" yMax="625.444309">1</word>
+    <word xMin="266.605028" yMin="614.828091" xMax="269.856842" yMax="625.444309">:</word>
+    <word xMin="273.180388" yMin="614.828091" xMax="279.033654" yMax="625.444309">1</word>
+    <word xMin="281.865000" yMin="612.855483" xMax="401.417000" yMax="624.810683">曲线在粗网格处相差约</word>
+    <word xMin="404.247000" yMin="614.840046" xMax="419.191000" yMax="625.707323">1.6</word>
+    <word xMin="422.022000" yMin="612.855483" xMax="504.572656" yMax="624.810683">个数量级，越往</word>
+    <word xMin="90.709000" yMin="632.781483" xMax="504.562158" yMax="644.736683">细网格越接近。剪力子图中四条曲线几乎重合，与其在表中不随加密下降的现</word>
+    <word xMin="90.709000" yMin="652.706483" xMax="504.562158" yMax="664.661683">象一致，说明该算例的剪力误差由边界弯矩附近的局部高梯度决定，与节点配</word>
+    <word xMin="90.709000" yMin="672.631483" xMax="210.261000" yMax="684.586683">比和网格类型都无关。</word>
+    <word xMin="114.619000" yMin="692.557483" xMax="126.574200" yMax="704.512683">图</word>
+    <word xMin="129.598000" yMin="694.542046" xMax="144.542000" yMax="705.409323">4.2</word>
+    <word xMin="147.567000" yMin="692.557483" xMax="171.513266" yMax="704.512683">给出</word>
+    <word xMin="174.539000" yMin="694.542046" xMax="197.122373" yMax="705.409323">RK3</word>
+    <word xMin="200.149000" yMin="692.557483" xMax="337.849266" yMax="704.512683">最细网格上的挠度云图，1</word>
+    <word xMin="341.244543" yMin="694.530091" xMax="344.496357" yMax="705.146309">:</word>
+    <word xMin="347.891634" yMin="694.530091" xMax="353.744900" yMax="705.146309">1</word>
+    <word xMin="357.152132" yMin="694.530091" xMax="360.403946" yMax="705.146309">:</word>
+    <word xMin="363.799223" yMin="694.530091" xMax="369.652489" yMax="705.146309">1</word>
+    <word xMin="372.682000" yMin="692.557483" xMax="504.559811" yMax="704.512683">与最优比两列的等值线位</word>
+    <word xMin="90.709000" yMin="712.482483" xMax="504.562158" yMax="724.437683">置与精确解基本一致，二者的差别主要体现在量值上，这与该算例在细网格上</word>
+    <word xMin="90.709000" yMin="734.380091" xMax="96.562266" yMax="744.996309">1</word>
+    <word xMin="99.873856" yMin="734.380091" xMax="103.125671" yMax="744.996309">:</word>
+    <word xMin="106.449216" yMin="734.380091" xMax="112.302482" yMax="744.996309">1</word>
+    <word xMin="115.626028" yMin="734.380091" xMax="118.877842" yMax="744.996309">:</word>
+    <word xMin="122.201388" yMin="734.380091" xMax="128.054654" yMax="744.996309">1</word>
+    <word xMin="131.043000" yMin="732.407483" xMax="190.819000" yMax="744.362683">已能收敛到</word>
+    <word xMin="193.808000" yMin="734.380091" xMax="205.514532" yMax="744.996309">10</word>
+    <word xMin="205.514000" yMin="730.767405" xMax="216.335514" yMax="741.128535">−3</word>
+    <word xMin="219.822000" yMin="732.407483" xMax="279.598000" yMax="744.362683">量级相符。</word>
+    <word xMin="292.407000" yMin="763.774666" xMax="302.867800" yMax="773.283533">21</word>
+  </page>
+</doc>
+</body>
+</html>
