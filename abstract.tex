@@ -3,7 +3,7 @@ Mindlin板在薄板极限下的剪切自锁，通常被归因于剪切应变受�
 
 在完备多项式空间上，本文对两个约束分别建立了LBB系数的估计式，把inf-sup常数化为三个场自由度数的计数关系。剪切应力约束给出挠度节点数的上界 $n_w\leq\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$；剪切应变约束给出 $n_q\leq n_\varphi$，并在取等号时确定挠度节点数的最优值 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$。两个条件同时成立，才构成免自锁的充分设计准则。
 
-依照这一准则，本文构造了 Meshfree$(w,\boldsymbol\varphi)$+FEM$(q)$ 的混合离散格式：挠度与转角用再生核近似，节点可独立布置；剪切力用标准有限元插值，沿网格节点取值。三场的自由度比例因而可以独立调节，直接对应两个约束比的要求。广义特征值测试给出了不同节点配比下 $\beta_q$ 与 $\beta_\gamma$ 的变化，实测稳定边界与理论预测一致；固支方板、固支圆板与 $30^\circ$ 锐角斜板三个算例表明，同时满足两个约束比的方案在挠度与剪力上的误差均随加密单调下降，薄板极限下剪力不再出现非物理振荡。
+依照这一准则，本文构造了 Meshfree$(w,\boldsymbol\varphi)$+FEM$(q)$ 的混合离散格式：挠度与转角用再生核近似，节点可独立布置；剪切力用标准有限元插值，沿网格节点取值。三场的自由度比例因而可以独立调节，直接对应两个约束比的要求。广义特征值测试给出了不同节点配比下 $\beta_q$ 与 $\beta_\gamma$ 的退化位置，实测稳定边界与理论预测一致。按横向分布荷载的有无把算例分为两类：无横向荷载时，取最优约束比的四个算例全程保持二阶收敛，而取 $1:1:1$ 的三个点力算例位移误差在全部网格上都大于100\%，云图呈交替条纹；有横向荷载的固支方板算例中，$1:1:1$ 与最优比的位移误差只差0.1至0.3个数量级，剪力也更小。约束比的必要性因而取决于荷载的来源。
 
 本文的主要贡献在于把约束比从自锁的事后诊断指标，转变为可以事先执行的离散设计准则，并说明现有方法为何只解决了一半问题。
 \end{abstract}
@@ -15,7 +15,7 @@ Shear locking in Mindlin plates is conventionally attributed to a single over-en
 
 Estimators for the two LBB coefficients are derived on complete polynomial spaces, reducing each inf-sup constant to a count of degrees of freedom. The shear force constraint bounds the number of deflection nodes from above, $n_w\leq\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$; the shear strain constraint requires $n_q\leq n_\varphi$ and fixes the optimal deflection count $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$. Satisfying both gives a predictive design criterion for locking-free discretization.
 
-Guided by these ratios, a mixed formulation is constructed in which the deflection and rotation are approximated by reproducing kernel functions on independently placed nodes, while the shear force is interpolated by standard finite elements on the mesh nodes. Eigenvalue tests reproduce the predicted stability limits, and clamped square, clamped circular and $30^\circ$ skew plate benchmarks show monotonically decreasing errors in both deflection and shear force, with the spurious shear oscillations removed in the thin limit.
+Guided by these ratios, a mixed formulation is constructed in which the deflection and rotation are approximated by reproducing kernel functions on independently placed nodes, while the shear force is interpolated by standard finite elements on the mesh nodes. Eigenvalue tests locate the predicted stability limits. The benchmarks are then grouped by the source of loading: for the four load-free cases, the optimal ratios keep second-order convergence, whereas the $1:1:1$ ratios leave the deflection error above 100\% at every mesh and produce alternating patterns; for the clamped square plate under distributed transverse load, $1:1:1$ differs from the optimal ratios by only 0.1 to 0.3 orders of magnitude and even yields a smaller shear-force error. The necessity of the constraint ratios thus depends on how the load enters the plate.
 
 The contribution is to turn the constraint ratio from a posteriori diagnosis of locking into an a priori design rule, and to explain why existing remedies address only half of the problem.
 \end{abstractEn}

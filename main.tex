@@ -86,9 +86,9 @@
 
 (3) 依据所得两个最优约束比，构造同时满足两条件的无网格--有限元混合离散格式，使挠度、转角与剪切力在自由度配比上达到稳定与免自锁的要求；
 
-(4) 通过系列经典板算例对上述理论结果与数值格式进行验证。
+(4) 按横向分布荷载的有无把验证分为两类：无横向荷载时以精确解算例考核两个约束比的必要性，有横向荷载时以基准算例考核格式的精度与稳定性。
 
-本文后续章节安排如下：第2章建立Mindlin板的三变量混合弱形式，并识别剪切应力与剪切应变两个独立约束；第3章在泛函分析框架下推导两个约束的LBB稳定系数估计式与最优约束比；第4章依据最优约束比构造无网格--有限元混合离散方法并给出数值验证；第5章给出工程算例，并在章末给出结论与展望。
+本文后续章节安排如下：第2章建立Mindlin板的三变量混合弱形式，并识别剪切应力与剪切应变两个独立约束；第3章在泛函分析框架下推导两个约束的LBB稳定系数估计式与最优约束比；第4章依据最优约束比构造无网格--有限元混合离散方法并给出数值验证；第5章给出工程算例；第6章总结全文并展望后续工作。
 
 
 \chapter{Mindlin板混合变分公式与剪切自锁机理}
@@ -176,7 +176,7 @@
 \end{equation}
 式中 $\boldsymbol u$ 表示由挠度与转角构成的位移集，即 $\boldsymbol u=\{w,\boldsymbol\varphi\}$。
 
-对上式进行变分，可得三变量伽辽金弱形式：求 $w\in W$、$\boldsymbol\varphi\in\Phi$、$\boldsymbol q\in Q$，使得
+对式~\eqref{eq:functional} 进行变分，可得三变量伽辽金弱形式：求 $w\in W$、$\boldsymbol\varphi\in\Phi$、$\boldsymbol q\in Q$，使得
 \begin{equation}
     \begin{aligned}
         a_\varphi(\delta \boldsymbol \varphi, \boldsymbol \varphi) + b_{\varphi}(\delta\boldsymbol \varphi,\boldsymbol q) &= f_{\varphi}(\delta \boldsymbol \varphi), & \forall \delta \boldsymbol \varphi \in \Phi \\
@@ -303,7 +303,7 @@
 
 \section{基于完备多项式空间的LBB系数估计}
 
-针对上述约束问题，记 $P:U\to P$ 为双线性形式 $b$ 对应的线性算子，$P_h:U^{h}\to P^{h}$ 为 $P$ 在 $P^{h}$ 上的正交投影算子，并引入与 $U^{h}$ 同维的完备多项式空间 $U^{n_u}\subset U$。可以证明，LBB 系数 $\beta$ 满足如下估计式
+针对式~\eqref{eq:lbb-def} 的约束问题，记 $P:U\to P$ 为双线性形式 $b$ 对应的线性算子，$P_h:U^{h}\to P^{h}$ 为 $P$ 在 $P^{h}$ 上的正交投影算子，并引入与 $U^{h}$ 同维的完备多项式空间 $U^{n_u}\subset U$。可以证明，LBB 系数 $\beta$ 满足如下估计式
 \begin{equation}
     \beta \leq \inf_{U'\subset U^{n_u}\setminus\ker P_h I_h}\ \sup_{u\in U'}
     \frac{\| Pu\|_P}{\| u\|_U} + O(h)
@@ -319,7 +319,7 @@
     \frac{\| P_h u^{h}\|_P}{\| u^{h}\|_U}
     \label{eq:beta-projection}
 \end{equation}
-再引入与 $U^{h}$ 同维的完备多项式空间 $U^{n_u}$ 及插值算子 $I_h$，并由三角不等式与插值误差估计，即得最终估计式~\eqref{eq:beta-estimate}。由此可见，$\beta$ 是否为正只取决于多项式空间 $U^{n_u}$ 中 $\ker P$ 与像空间的维数关系，与离散尺寸 $h$ 无关。
+再引入与 $U^{h}$ 同维的完备多项式空间 $U^{n_u}$ 及插值算子 $I_h$，并由三角不等式与插值误差估计，即得最终估计式~\eqref{eq:beta-estimate}。可见 $\beta$ 是否为正只取决于多项式空间 $U^{n_u}$ 中 $\ker P$ 与像空间的维数关系，与离散尺寸 $h$ 无关。
 
 \section{剪切应力约束的LBB条件与最优约束比}
 
@@ -433,11 +433,23 @@
     = \dim(\mathrm{Im}\mathcal Q_h) = \dim Q^{h} = 2n_q
     \label{eq:lhs-dim-strain}
 \end{equation}
-右端维数方面，$\ker\mathcal Q=\ker\mathcal Q^\Omega\cap\ker\mathcal Q^{\Gamma_w}\mathcal T^w$，同样分解为域内与边界两部分。先看域内部分：$\ker\mathcal Q^\Omega$ 满足 $\nabla w=\varphi$，即 $w$ 比 $\varphi$ 高一阶，由 $W_{n_w}\times\Phi_{n_\varphi}$ 的单项式基展开可得 $\dim\ker\mathcal Q^\Omega=\min(n_w,n_s)$，其中 $n_s$ 为比 $\Phi_{n_\varphi}$ 高一阶的单项式个数；再看边界部分，$\ker\mathcal Q^{\Gamma_w}=\emptyset$（$\mathcal Q^{\Gamma_w}=-\boldsymbol n$ 无非零核）。合并得右端维数的综合估计
-% 待补：基展开、dim ker、n_s 界、边界维数与综合界
-% 将左右两端维数代入必要性条件，并注意到边界自由度远小于域内自由度，可得
-% 待补：2n_q ≤ n_w+2n_φ-min(n_w,n_s)
-当 $n_w\geq n_s$ 时，$2n_q\leq 2n_\varphi$，即 $n_q\leq n_\varphi$；当 $n_w<n_s$ 时，$2n_q\leq n_w+2n_\varphi-n_w=2n_\varphi$，同样得 $n_q\leq n_\varphi$。对于 $w$ 的最优约束比，需满足 $n_w\approx n_s=\langle[n_q]\rangle$，即剪切应变约束的最优约束比为
+右端维数方面，$\ker\mathcal Q=\ker\mathcal Q^\Omega\cap\ker\mathcal Q^{\Gamma_w}\mathcal T^w$，同样分解为域内与边界两部分。域内部分：$\ker\mathcal Q^\Omega$ 满足 $\nabla w=\varphi$，即 $\varphi$ 由 $w$ 的梯度唯一确定而比 $w$ 低一阶。由 $W_{n_w}$ 的单项式基展开可知，其梯度能落入 $\Phi_{n_\varphi}$ 的单项式个数为
+\begin{equation}
+    n_s = \bigl\langle\lfloor[n_\varphi]\rfloor+1\bigr\rangle
+    \label{eq:n-s}
+\end{equation}
+故 $\dim\ker\mathcal Q^\Omega=\min(n_w,n_s)$；边界部分，$\ker\mathcal Q^{\Gamma_w}=\emptyset$（$\mathcal Q^{\Gamma_w}=-\boldsymbol n$ 无非零核），不额外增加核空间维数。合并得右端维数的综合估计
+\begin{equation}
+    \dim\bigl(W_{n_w}\times\Phi_{n_\varphi}\setminus\ker\mathcal Q\bigr)
+    = n_w+2n_\varphi-\min(n_w,n_s)
+    \label{eq:dim-ker-Q}
+\end{equation}
+将式~\eqref{eq:lhs-dim-strain} 与式~\eqref{eq:dim-ker-Q} 代入必要性条件式~\eqref{eq:nec-dim-strain}，得到两个约束比之间的计数关系
+\begin{equation}
+    2n_q \leq n_w+2n_\varphi-\min(n_w,n_s)
+    \label{eq:count-strain}
+\end{equation}
+当 $n_w\leq n_s$ 时，$\min(n_w,n_s)=n_w$，式~\eqref{eq:count-strain} 化为 $2n_q\leq2n_\varphi$，即 $n_q\leq n_\varphi$；当 $n_w>n_s$ 时，$\min(n_w,n_s)=n_s$，同式给出 $n_q\leq n_\varphi+(n_w-n_s)/2$，即剪切力节点数可略超转角节点数，但每超出1个须挠度场多给2个节点，代价是计算量上升而精度不受益。工程上取前一种情形，此时 $n_q\leq n_\varphi$ 无条件成立；而挠度的上界已由剪切应力约束给出（式~\eqref{eq:upper-bound-w}），取该上界即为其最优取值。于是剪切应变约束的最优约束比为
 \begin{equation}
     n_q \leq n_\varphi,\qquad n_w^{\mathrm{opt}} = \bigl\langle\lfloor [n_q]\rfloor-1\bigr\rangle
     \label{eq:ratio-strain}
@@ -446,19 +458,9 @@
 
 \section{两个最优约束比的综合讨论}
 
-综合上述分析可知，两个独立约束分别对应两套LBB稳定性判据与最优约束比。其中，剪切应力约束对应式~\eqref{eq:weak-w-h}，其本质是剪切力的力平衡条件，相应算子为 $\mathcal W=(-\nabla\cdot,\;\boldsymbol n\cdot)$，由域内散度与自然边界约束共同构成，该约束对剪切力节点数提出的要求是 $n_q\leq n_\varphi$。剪切应变约束则对应式~\eqref{eq:weak-q-h}，其本质是剪切应变的变形协调条件，相应算子为 $\mathcal Q=(\nabla w-\varphi,\;-\boldsymbol n\cdot)$，由于该约束要求挠度场较转角场高一阶，故除 $n_q\leq n_\varphi$ 外，还要求挠度节点数满足 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$。可见两个约束在物理本质、算子结构与最优约束比上均不相同，须分别予以满足，才能同时保证剪切力与挠度解的稳定性。
+综合式~\eqref{eq:betaq-estimate} 与式~\eqref{eq:betagamma-estimate} 可知，两个独立约束分别对应两套LBB稳定性判据与最优约束比。其中，剪切应力约束对应式~\eqref{eq:weak-w-h}，其本质是剪切力的力平衡条件，相应算子为 $\mathcal W=(-\nabla\cdot,\;\boldsymbol n\cdot)$，由域内散度与自然边界约束共同构成，该约束对剪切力节点数提出的要求是 $n_q\leq n_\varphi$。剪切应变约束则对应式~\eqref{eq:weak-q-h}，其本质是剪切应变的变形协调条件，相应算子为 $\mathcal Q=(\nabla w-\varphi,\;-\boldsymbol n\cdot)$，由于该约束要求挠度场较转角场高一阶，故除 $n_q\leq n_\varphi$ 外，还要求挠度节点数满足 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$。可见两个约束在物理本质、算子结构与最优约束比上均不相同，须分别予以满足，才能同时保证剪切力与挠度解的稳定性。
 
-\section{数值验证（特征值问题）}\label{sec:eig-verify}
-
-上述判据只依赖自由度计数，其正确性可以脱离具体求解，直接由广义特征值问题检验。将式~\eqref{eq:lbb-betaq} 与式~\eqref{eq:lbb-betagamma} 分别写成矩阵形式：
-\begin{equation}
-    \beta_q \approx \lambda_{\min}\bigl(\boldsymbol K_q,\;\boldsymbol M_q\bigr),\qquad
-    \beta_\gamma \approx \lambda_{\min}\bigl(\boldsymbol K_\gamma,\;\boldsymbol M_\gamma\bigr)
-    \label{eq:eig-test}
-\end{equation}
-其中 $\boldsymbol K_q$、$\boldsymbol K_\gamma$ 分别由双线性形式 $b_w(\cdot,\cdot)$ 与 $b_q(\cdot,\cdot)$ 组装，$\boldsymbol M_q$、$\boldsymbol M_\gamma$ 为式~\eqref{eq:norms} 中各范数对应的质量型矩阵，$\lambda_{\min}$ 为广义特征值问题的最小特征值。判据为：若 $\lambda_{\min}$ 随网格加密趋于零，则对应的约束退化，出现自锁；若 $\lambda_{\min}$ 有正下界，则该约束稳定。
-
-该检验的优点是绕开了 inf-sup 常数的直接计算：只需求解一次广义特征值问题，即可判断任一节点配比是否满足相应的约束比。具体实施与结果见第4章。
+上述判据只依赖自由度计数，其正确性可以脱离具体求解直接检验：把两个LBB条件（式~\eqref{eq:lbb-betaq} 与式~\eqref{eq:lbb-betagamma}）分别写成广义特征值问题，考察最小特征值随网格加密的变化，若趋于零则对应约束退化、出现自锁，若有正下界则约束稳定。这种检验绕开了inf-sup常数的直接计算，只需对每一组节点配比求解一次特征值问题，其实施与结果见~\ref{sec:lbb-num}~节。
 
 \section{小结}
 
@@ -546,7 +548,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 在实际离散中，位移节点（$w$ 与 $\varphi$）采用无网格节点布置，可独立于 $q$ 的网格；$q$ 节点则采用有限元网格节点。通过调整无网格节点的密度与分布，即可精细控制 $n_w$ 与 $n_\varphi$ 的比例，从而满足两个最优约束比的要求。
 
-\section{LBB稳定性的数值验证}
+\section{LBB稳定性的数值验证}\label{sec:lbb-num}
 
 通过广义特征值问题数值测试不同节点配比下的 $\beta_q$ 和 $\beta_\gamma$：
 \begin{equation}
@@ -567,7 +569,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 特征值随加密的变化呈现两种截然不同的趋势。满足约束比的配比，$\lambda_{\min}$ 在各档网格上保持同一量级，不随 $h$ 下降；违反约束比的配比，$\lambda_{\min}$ 逐档下降，下降速率与 $h$ 的幂次相当。这与第3章的判断一致：前者对应 $\beta$ 有正下界，后者对应 $\beta\to0$。
 
-特征值测试同时给出了两个约束的稳定边界在数值上的位置，其结果与式~\eqref{eq:ratio-strain} 的预测相符，说明以自由度计数代替 inf-sup 常数估计在实际离散中是可用的。
+特征值测试同时给出了两个约束的稳定边界在数值上的位置：剪切应力约束的边界落在式~\eqref{eq:upper-bound-w} 给出的挠度节点数上界附近，剪切应变约束的边界则由式~\eqref{eq:count-strain} 的计数关系给定，实测的退化位置与两式的预测相符，说明以自由度计数代替 inf-sup 常数估计在实际离散中是可用的。
 
 \section{无横向分布荷载作用的算例}\label{sec:ex-noload}
 
@@ -965,7 +967,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 (3) 依据该准则建立的 Meshfree$(w,\varphi)$+FEM$(q)$ 混合离散方法，使三个场的自由度可以独立调节；节点配比的设计流程为：由网格定 $n_q$，按 $n_q\leq n_\varphi$ 定 $n_\varphi$，按 $n_w=\bigl\langle\lfloor[n_q]\rfloor-1\bigr\rangle$ 定 $n_w$。
 
-(4) 广义特征值测试与板面有无横向分布荷载的两类算例验证了上述结论：满足两个约束比的格式，其LBB系数不随加密退化，挠度与剪力误差均单调下降，薄板极限下剪力不再振荡；只满足单一约束的DSG与FEM格式则在剪力上失效。
+(4) 广义特征值测试与两类算例给出了约束比的适用边界：无横向分布荷载时，取1:1:1的三个点力算例位移误差在全部网格上都大于100%、云图呈交替条纹，须按最优约束比配置；有横向分布荷载时，1:1:1与最优比的位移误差只差0.1至0.3个数量级，可作为实用配比。只满足单一约束的DSG与FEM格式则在剪力上失效。
 
 (5) 工程算例表明，约束比在工程尺度上的作用是判定离散是否处于稳定区间，而非在既有格式上微调精度。
 
