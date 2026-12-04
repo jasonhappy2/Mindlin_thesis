@@ -792,6 +792,8 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 \end{equation}
 式中 $\bar p$ 为横向荷载，$w$ 为挠度，$\varphi_1$ 与 $\varphi_2$ 为转角 $\boldsymbol\varphi$ 的两个分量；该精确解用于计算位移与剪力的误差。
 
+计算域的几何与坐标如图~\ref{fig:clamped-model} 所示；挠度场与转角场的节点布置如图~\ref{fig:clamped-mesh} 所示，两组节点取自同一套三节点三角形网格，剪切力场与之共用。
+
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.60\textwidth]{figures/clamped_model.png}
@@ -856,7 +858,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \end{aligned}
     \label{eq:circ-exact}
 \end{equation}
-式中 $\bar p$ 为横向荷载，$w$ 为挠度，$\varphi_r$ 为径向转角，$r$ 为径向坐标，$\xi$ 为归一化径向坐标；$D^b=Et^3/[12(1-\nu^2)]$ 为弯曲刚度，$k$ 为剪切修正系数。中心点挠度的精确解为 $w(0)=9783.51$\cite{katili1993}，本文以该值作为位移精度的考核标准。
+式中 $\bar p$ 为横向荷载，$w$ 为挠度，$\varphi_r$ 为径向转角，$r$ 为径向坐标，$\xi$ 为归一化径向坐标；$D^b=Et^3/[12(1-\nu^2)]$ 为弯曲刚度，$k$ 为剪切修正系数。中心点挠度的精确解为 $w(0)=9783.51$\cite{katili1993}，本文以该值作为位移精度的考核标准；计算域的几何与坐标如图~\ref{fig:circ-model} 所示。
 
 \begin{figure}[htbp]
     \centering
