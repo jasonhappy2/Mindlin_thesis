@@ -20,8 +20,6 @@
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
 
-
-
 \hypersetup{hidelinks}
 
 % ── 封面信息 ─────────────────────────────────────────────────────────
@@ -50,7 +48,6 @@
 }
 
 \mainmatter
-
 
 \chapter{引言}
 
@@ -89,7 +86,6 @@
 (4) 按横向分布荷载的有无把验证分为两类：无横向荷载时以精确解算例考核两个约束比的必要性，有横向荷载时以基准算例考核格式的精度与稳定性。
 
 本文后续章节安排如下：第2章建立Mindlin板的三变量混合弱形式，并识别剪切应力与剪切应变两个独立约束；第3章在泛函分析框架下推导两个约束的LBB稳定系数估计式与最优约束比；第4章依据最优约束比构造无网格--有限元混合离散方法并给出数值验证；第5章给出工程算例；第6章总结全文并展望后续工作。
-
 
 \chapter{Mindlin板混合变分公式与剪切自锁机理}
 \label{ch:mixed}
@@ -609,7 +605,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/conv_s41.png}
+    \includegraphics[width=\textwidth]{figures/conv_s41_c.png}
     \caption{\centering{边缘分布弯矩方板的误差收敛}}
     \label{fig:conv-s41}
 \end{figure}
@@ -634,7 +630,6 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 图~\ref{fig:cloud-s41q4} 为同一算例改用四节点离散后的挠度云图，两列均与精确解一致，与该算例在四边形网格上 $1:1:1$ 也能收敛到 $10^{-3}$ 量级相符。
 
-
 \subsection{中心集中力的简支板}
 
 本算例取四边简支的矩形板 $(0,a)\otimes(0,b)$，板面不受横向分布荷载，在点 $(\xi,\eta)$ 处作用集中力 $P=1$，边界上挠度为零、弯矩为零。按 Navier 级数解\cite{timoshenko1959}，挠度为
@@ -658,7 +653,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/conv_s34.png}
+    \includegraphics[width=\textwidth]{figures/conv_s34_c.png}
     \caption{\centering{中心集中力方板的误差收敛}}
     \label{fig:conv-s34}
 \end{figure}
@@ -683,7 +678,6 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 图~\ref{fig:cloud-s34q4} 中 $1:1:1$ 一列仍呈对角条纹，与表中 RK4 的 $1:1:1$ 挠度误差直到最细网格仍为 $10^{-0.01}$ 相对应，说明四边形网格并未改变自锁的性质。
 
-
 \subsection{中心集中力的矩形板}
 
 本算例把域改为 $a=2$、$b=1$ 的矩形板，集中力仍作用于板心 $\xi=a/2$、$\eta=b/2$，边界条件与式~\eqref{eq:exact-navier} 不变。
@@ -699,7 +693,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/conv_rect.png}
+    \includegraphics[width=\textwidth]{figures/conv_rect_c.png}
     \caption{\centering{中心集中力矩形板的误差收敛}}
     \label{fig:conv-rect}
 \end{figure}
@@ -724,7 +718,6 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 图~\ref{fig:cloud-rectq4} 的条纹同样沿板的长度方向排列，与 RK3 的形态一致，可见网格类型不改变该现象。
 
-
 \subsection{偏心集中力的简支方板}
 
 本算例回到方板 $a=b=1$，把集中力移到 $(\xi,\eta)=(0.3,0.4)$，其余条件与中心加载时相同。
@@ -740,7 +733,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/conv_off.png}
+    \includegraphics[width=\textwidth]{figures/conv_off_c.png}
     \caption{\centering{偏心集中力方板的误差收敛}}
     \label{fig:conv-off}
 \end{figure}
@@ -764,7 +757,6 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
 \end{figure}
 
 图~\ref{fig:cloud-offq4} 中 $1:1:1$ 一列的条纹比 RK3 更弱，与该算例在四边形网格上 $1:1:1$ 的末档误差在三个点力算例中最小相符。
-
 
 综合本节四个算例：$\bar p\equiv0$ 时，两套离散取最优约束比都能使位移与转角保持二阶收敛，末档误差在 $10^{-3.0}$ 至 $10^{-4.0}$ 之间；取 $1:1:1$ 时，三个点力算例的位移误差比最优比高2.2至5.0个数量级、云图呈交替条纹，仅边界弯矩算例在细网格上能降到 $10^{-3}$ 但始终落后0.7至0.8个数量级。可见 $1:1:1$ 不能作为 $\bar p\equiv0$ 时的通用配比，且这一判断与网格类型无关。
 
@@ -812,45 +804,49 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \label{fig:clamped-mesh}
 \end{figure}
 
-为考察节点布置与约束比取值的影响，表~\ref{tab:sq-uniform}、表~\ref{tab:sq-nonuniform} 与图~\ref{fig:sq-conv-u}、图~\ref{fig:sq-conv-nu} 分别给出 $W$ 节点均布与非均布两种布置下四组算例的误差。
+为考察网格族与约束比取值的影响，表~\ref{tab:sq-rk3}、表~\ref{tab:sq-rk4} 与图~\ref{fig:sq-conv-rk3}、图~\ref{fig:sq-conv-rk4} 分别给出 RK3 族（三角形网格，tri3）与 RK4 族（四边形网格，quad4）在面积法支撑下的误差；两族的 $w$ 与 $\varphi$ 均用无网格 RK（线性基），支撑统一为老师原版面积法 $s=1.5\times\sqrt{4\bar A/\sqrt3}$，$q$ 分别用线性三角形元与双线性四边形元。
 
-表~\ref{tab:sq-uniform} 为均布布置的结果，四组算例依次为 RK3 取最优约束比、RK3 取 $1:1:1$、位移型有限元 FEM 与 DSG3。RK3 取最优比（$r=1.06\sim1.41$）时挠度与转角的误差为四组中最小，末档分别为 $10^{-3.95}$ 与 $10^{-3.54}$；取 $1:1:1$（$r=1.5$）后两者只差0.1$\sim$0.3个数量级，FEM 大0.8$\sim$1.0个数量级，DSG3 大2.2$\sim$2.6个数量级且粗网格处几乎不下降。剪力的次序则相反：末档以 $1:1:1$ 与 FEM 较小（$10^{-2.42}$ 与 $10^{-2.52}$），最优比配置只到 $10^{-1.53}$，其段阶为1.2$\sim$1.6；DSG3 的剪力误差全程为正，即已大于精确解本身。
+表~\ref{tab:sq-rk3} 为 RK3 族的结果，四组依次为 RK3 取最优约束比（$n_w=64/256/1024/4096$）、RK3 取 $1:1:1$、纯有限元 FEM 与 DSG3。最优比配置的挠度与转角误差最小，末档分别为 $10^{-3.85}$ 与 $10^{-3.42}$；取 $1:1:1$ 后末档与之相当（$10^{-3.81}$ 与 $10^{-3.42}$），但其粗网格两档明显变差（$w$ 为 $10^{2.70}$ 与 $10^{0.20}$）；FEM 的末档大 0.9 个数量级，DSG3 大 2.5$\sim$3.5 个数量级且误差不随加密下降。剪力的末档以 RK3 的 $1:1:1$ 最小（$10^{-2.49}$），最优比 $10^{-2.63}$ 与之相当，FEM 为 $10^{-2.52}$，DSG3 全程为正值。
 
-\begin{table}[htbp]
-    \centering
-    \caption{$W$ 节点均布布置时四组算例的相对 $L_2$ 误差（$\log_{10}$）}
-    \label{tab:sq-uniform}
-    \includegraphics[width=\textwidth]{figures/tab_uniform.png}
-\end{table}
+图~\ref{fig:sq-conv-rk3} 为相应的收敛曲线，三个子图依次为挠度、转角与剪力。最优比与 $1:1:1$ 的两条曲线在高档贴合、斜率约二阶，$1:1:1$ 在粗网格处偏高；FEM 与 DSG3 依次在其上方，DSG3 的斜率明显偏平。
 
-图~\ref{fig:sq-conv-u} 为相应的收敛曲线，三个子图依次为挠度、转角与剪力，图中符号三角形为二阶收敛的参考斜率。挠度与转角的子图中最优比与 $1:1:1$ 的曲线贴近且陡于参考斜率，FEM 与 DSG3 依次在其上方；剪力的子图中 DSG3 明显偏离，其余三条斜率相近而最优比最低。
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{figures/conv_uniform.pdf}
-    \caption{\centering{$W$ 节点均布布置时四组算例的误差收敛}}
-    \label{fig:sq-conv-u}
-\end{figure}
-
-表~\ref{tab:sq-nonuniform} 与图~\ref{fig:sq-conv-nu} 为 $W$ 节点非均布时的同类结果。挠度与转角仍随加密下降，最优比配置的末档为 $10^{-3.61}$ 与 $10^{-3.10}$，比 $1:1:1$ 与 FEM 好1个数量级以上；剪力则不随加密减小，四组都停在 $10^{-0.8}\sim10^{0.2}$ 之间，$1:1:1$ 与 FEM 的末档已为正值。此时最优比在三个场上都最好，但其剪力的误差量级比均布时大出约1个数量级。
+表~\ref{tab:sq-rk4} 为 RK4 族（quad4）的同类结果。最优比配置的挠度与转角末档为 $10^{-4.48}$ 与 $10^{-3.83}$，比 RK3 族的最优比再低 0.6 与 0.4 个数量级；$1:1:1$ 末档为 $10^{-4.29}$ 与 $10^{-3.82}$，两者在高档几乎重合；纯有限元 FEM 的末档为 $10^{-3.16}$ 与 $10^{-2.89}$。MITC4 的挠度与转角与 FEM 接近（末档 $10^{-2.56}$），但其剪力的假定剪应变在 $t=10^{-3}$ 的薄板下几乎为零（剪切锁死），剪力误差为 $10^{0}$ 量级且不随加密改善。
 
 \begin{table}[htbp]
     \centering
-    \caption{$W$ 节点非均布布置时四组算例的相对 $L_2$ 误差（$\log_{10}$）}
-    \label{tab:sq-nonuniform}
-    \includegraphics[width=\textwidth]{figures/tab_nonuniform.png}
+    \caption{RK3 族（tri3，面积法支撑）四组算例的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:sq-rk3}
+    \includegraphics[width=\textwidth]{figures/tab_rk3_c.png}
 \end{table}
-
-图~\ref{fig:sq-conv-nu} 中挠度与转角的曲线仍随加密下降且与参考斜率大致平行，剪力的四条曲线则不再下降，$1:1:1$ 与 FEM 逐档上翘，DSG3 在三个子图中都位于最高处。
-
+\begin{table}[htbp]
+    \centering
+    \caption{RK4 族（quad4，面积法支撑）四组算例的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:sq-rk4}
+    \includegraphics[width=\textwidth]{figures/tab_rk4_c.png}
+\end{table}
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/conv_nonuniform.pdf}
-    \caption{\centering{$W$ 节点非均布布置时四组算例的误差收敛}}
-    \label{fig:sq-conv-nu}
+    \includegraphics[width=\textwidth]{figures/conv_rk3_c.png}
+    \caption{\centering{RK3 族（tri3，面积法支撑）四组算例的误差收敛}}
+    \label{fig:sq-conv-rk3}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/conv_rk4_c.png}
+    \caption{\centering{RK4 族（quad4，面积法支撑）四组算例的误差收敛}}
+    \label{fig:sq-conv-rk4}
 \end{figure}
 
-可见剪力的精度对 $W$ 节点的分布最为敏感：节点分布无规时其梯度逼近变差，而剪切应变由挠度梯度与转角相减得到，误差会被进一步放大。与4.7节板面无分布荷载的四个算例相比，本算例中 $1:1:1$ 与最优比的位移误差只差0.1至0.3个数量级，剪力甚至更好，即横向荷载存在时 $1:1:1$ 已可作为实用配比。
+图~\ref{fig:sq-conv-rk4} 中 RK4 两条曲线的挠度与转角仍以约二阶下降，FEM 次之；剪力的子图中 MITC4 为一条水平线（假定剪应变锁死），其余三条随加密下降但斜率不足二阶。
+
+可见剪力的精度对离散方式最为敏感：RK 两族的剪力误差随加密下降，而 MITC4 的假定剪应变在极薄板下被剪切锁死、几乎不产生可用的剪力场。图~\ref{fig:sq-cloud} 给出 $N=64$ 档的 $q_r$ 云图（左列 RK3、右列 RK4）：RK3/RK4 两族最贴近精确解，DSG3 偏离明显，MITC4 几乎为均匀零场，与表中结论一致。
+\clearpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.84\textwidth]{figures/cloud_rk34_c.png}
+    \caption{\centering{RK3 族（tri3）与 RK4 族（quad4）在 $N=64$ 档的 $q_r$ 云图}}
+    \label{fig:sq-cloud}
+\end{figure}
 
 \subsection{固支圆板问题}
 
@@ -871,7 +867,7 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \label{fig:circ-model}
 \end{figure}
 
-如图\ref{fig:circ-mesh}所示，挠度场采用非均匀的节点布置，域内节点非均匀分布，圆弧边界上的节点沿弧均匀排列；计算共取四组网格，其节点数依次为47、239、1065与4516，转角场与剪力场的节点数按4.5节给出的约束比确定。
+如图~\ref{fig:circ-mesh}所示，三场均采用均匀三角形网格。对板厚 $h=0.1$ 与 $h=10^{-3}$ 两种情形分别计算四档网格：RK3 与 FEM 的转角场、剪力场节点数依次为 61、271、1141 与 4681；RK3 最优约束比的挠度场取 37、217、1027 与 4447，RK3 $1{:}1{:}1$ 与 FEM 的挠度场则与转角场同网格；DSG3 的挠度与转角共用 61、271、1141 与 4681 网格，其剪力按假定剪应变场换算。
 
 \begin{figure}[htbp]
     \centering
@@ -880,24 +876,151 @@ $w^{h}$ 和 $\varphi^{h}$ 分别用RK形函数离散：
     \label{fig:circ-mesh}
 \end{figure}
 
+为考察板厚的影响，取板厚 $h=0.1$ 与 $h=10^{-3}$ 两种情形，每种情形各计算四组算例（四档网格 $N=5/10/20/40$，$n_q=n_\varphi=61/271/1141/4681$）：RK3 取最优约束比（$r\le r_{\mathrm{opt}}$，$n_w=37/217/1027/4447$）、RK3 取 $1{:}1{:}1$（$n_w=n_q$）、纯有限元 FEM 与 DSG3。对 RK3 两种约束比算例，挠度场分别采用线性完备基（常数支撑系数 1.5）与二次完备基（常数支撑系数 3.0）的无网格 RK 近似，两种厚度下各给出这四套组合；两种厚度的转角场均采用线性完备基的无网格 RK 近似（常数支撑系数 1.5）；其中常数支撑指 $s=c\,h$，$h$ 为相应网格的节点间距；剪切力场采用线性三角形有限元。FEM 算例的挠度与转角均采用有限元（同网格 $1{:}1{:}1$），剪力仍为线性三角形有限元；DSG3 为位移型有限元，其剪力按节点径向假定剪应变场换算（与混合场 $Q$ 同量、共用纵轴）。表~\ref{tab:circ}--\ref{tab:circ3} 给出四种组合下的相对 $L_2$ 误差，图~\ref{fig:circ-conv}、\ref{fig:circ-conv-h01w2}、\ref{fig:circ-conv-lin}、\ref{fig:circ-conv3} 为对应的误差收敛曲线，图~\ref{fig:circ-cloud}、\ref{fig:circ-cloud-h01w2}、\ref{fig:circ-cloud-lin}、\ref{fig:circ-cloud3} 为 $N=40$ 档的径向剪力 $q_r$ 云图。
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \captionof{table}{圆板 $h=0.1$（RK3 W 线性 1.5）四组算例的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:circ}
+    \includegraphics[width=\linewidth]{figures/tab_circ_h01.png}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \captionof{table}{圆板 $h=0.1$（RK3 W 二次 3.0）四组算例的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:circ-h01w2}
+    \includegraphics[width=\linewidth]{figures/tab_circ_h01_w2.png}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \captionof{table}{圆板 $h=10^{-3}$（RK3 W 线性 1.5）四组算例的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:circ-lin}
+    \includegraphics[width=\linewidth]{figures/tab_circ_h3lin.png}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \captionof{table}{圆板 $h=10^{-3}$（RK3 W 二次 3.0）四组算例的相对 $L_2$ 误差（$\log_{10}$）}
+    \label{tab:circ3}
+    \includegraphics[width=\linewidth]{figures/tab_circ_h3.png}
+\end{minipage}
+\par
+
+表~\ref{tab:circ} 为 $h=0.1$、RK3 的 $w$ 用 W 线性 1.5 的结果。RK3 的两种约束比末档挠度与转角误差为 $-4.52$ 与 $-4.21$（最优比）、$-4.50$ 与 $-4.22$（$1{:}1{:}1$），剪力末档为 $-1.08$（最优比）与 $-1.65$（$1{:}1{:}1$）；FEM 末档为 $-3.99$ 与 $-3.71$，剪力 $-0.63$；DSG3 的挠度与转角末档为 $-3.86$ 与 $-3.66$；其节点径向假定场对应的剪力误差由 $-0.04$ 降到 $-1.94$（末档 1.14\%）。
+
+表~\ref{tab:circ-h01w2} 为 $h=0.1$、RK3 的 $w$ 用 W 二次 3.0 的结果。RK3 的两种约束比末档挠度与转角误差为 $-4.52$ 与 $-4.24$（最优比）、$-4.52$ 与 $-4.24$（$1{:}1{:}1$），剪力末档为 $-2.08$（最优比）与 $-2.09$（$1{:}1{:}1$）；FEM 与 DSG3 的数值与表~\ref{tab:circ} 相同。
+
+表~\ref{tab:circ-lin} 为 $h=10^{-3}$、RK3 的 $w$ 用 W 线性 1.5 的结果。RK3 的两种约束比末档挠度与转角误差为 $-4.72$ 与 $-3.56$（最优比）、$-4.51$ 与 $-4.07$（$1{:}1{:}1$），剪力末档为 $0.30$（最优比）与 $0.41$（$1{:}1{:}1$）；FEM 与 DSG3 的数值与表~\ref{tab:circ3} 相同。
+
+表~\ref{tab:circ3} 为 $h=10^{-3}$、RK3 的 $w$ 用 W 二次 3.0 的结果。RK3 的挠度与转角仍为二阶，末档为 $-4.52$ 与 $-4.22$（最优比）、$-4.52$ 与 $-4.22$（$1{:}1{:}1$）；剪力场误差末档为 $-0.88$（最优比）与 $-0.93$（$1{:}1{:}1$），但随加密下降很慢（最优比 $0.50/-0.79/-0.83/-0.88$，$1{:}1{:}1$ $-0.09/-1.02/-1.03/-0.93$），仍远未达二阶收敛。FEM 末档为 $-3.68$ 与 $-2.95$，剪力 $1.70$；DSG3 的挠度与转角末档仅 $-1.35$ 与 $-1.32$；其节点径向假定场剪力误差在 $1.26$ 到 $1.81$ 之间（末档 $1.26$），同样不收敛。
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/conv_circ_h01.png}
+    \captionof{figure}{\centering{圆板 $h=0.1$（RK3 W 线性 1.5）的误差收敛}}
+    \label{fig:circ-conv}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/conv_circ_h01_w2.png}
+    \captionof{figure}{\centering{圆板 $h=0.1$（RK3 W 二次 3.0）的误差收敛}}
+    \label{fig:circ-conv-h01w2}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/conv_circ_h3lin.png}
+    \captionof{figure}{\centering{圆板 $h=10^{-3}$（RK3 W 线性 1.5）的误差收敛}}
+    \label{fig:circ-conv-lin}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/conv_circ_h3.png}
+    \captionof{figure}{\centering{圆板 $h=10^{-3}$（RK3 W 二次 3.0）的误差收敛}}
+    \label{fig:circ-conv3}
+\end{minipage}
+
+图~\ref{fig:circ-conv}、\ref{fig:circ-conv-h01w2}、\ref{fig:circ-conv-lin} 与 \ref{fig:circ-conv3} 分别对应 $h=0.1$（W 线性 1.5）、$h=0.1$（W 二次 3.0）、$h=10^{-3}$（W 线性 1.5）与 $h=10^{-3}$（W 二次 3.0），三个子图依次为 $w$、$\varphi$、$Q$。$h=10^{-3}$ 的 RK3 的 $w$、$\varphi$ 为二阶；$h=0.1$ 的 W 线性 1.5 下 $w$、$\varphi$ 也随加密下降。$Q$ 子图中 $h=0.1$ 的 W 线性 1.5 末档为 $-1.08/-1.65$，$h=0.1$ 的 W 二次 3.0 末档为 $-2.08/-2.09$，$h=10^{-3}$ 的 W 线性 1.5 末档为 $0.30/0.41$，$h=10^{-3}$ 的 W 二次 3.0 末档为 $-0.88/-0.93$，均未达到二阶收敛。FEM 与 DSG3 的 $Q$ 误差在 $h=10^{-3}$ 更高，DSG3 在 $h=0.1$ 的 W 线性 1.5 组中最低（$-1.94$）。
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/cloud_circ_h01lin.png}
+    \captionof{figure}{\centering{圆板 $h=0.1$（RK3 W 线性 1.5）的径向剪力 $q_r$ 云图（$N=40$）}}
+    \label{fig:circ-cloud}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/cloud_circ_h01w2.png}
+    \captionof{figure}{\centering{圆板 $h=0.1$（RK3 W 二次 3.0）的径向剪力 $q_r$ 云图（$N=40$）}}
+    \label{fig:circ-cloud-h01w2}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/cloud_circ_h3lin.png}
+    \captionof{figure}{\centering{圆板 $h=10^{-3}$（RK3 W 线性 1.5）的径向剪力 $q_r$ 云图（$N=40$）}}
+    \label{fig:circ-cloud-lin}
+\end{minipage}
+\par
+
+\noindent\begin{minipage}{\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/cloud_circ_h3w2.png}
+    \captionof{figure}{\centering{圆板 $h=10^{-3}$（RK3 W 二次 3.0）的径向剪力 $q_r$ 云图（$N=40$）}}
+    \label{fig:circ-cloud3}
+\end{minipage}
+\par
+
+图~\ref{fig:circ-cloud}、\ref{fig:circ-cloud-h01w2}、\ref{fig:circ-cloud-lin} 与 \ref{fig:circ-cloud3} 给出四套组合在 $N=40$ 档的径向剪力 $q_r$ 云图，五列依次为 FEM 1:1:1、RK3 $r_{\mathrm{opt}}$、RK3 1:1:1、DSG3 与精确解（DSG3 为按其单元假定剪应变场换算的径向分量，各图共用同一色标 $-2.5$ 至 $2.5$）。
+
 \subsection{锐角斜板问题}
 
-本算例取菱形锐角斜板，锐角为 $30^\circ$，边长 $L=100$，厚度 $t=0.1$，长厚比 $L/t=1000$，材料为各向同性线弹性，杨氏模量 $E=10.92$、泊松比 $\nu=0.3$，板上作用横向均布荷载 $\bar p=1$，四边取软简支条件，即边界上挠度为零而转角自由，如图\ref{fig:skew-model}所示。该问题以无量纲中心挠度 $\omega=10^3w_cE/[12(1-\nu^2)\bar pL^4]$ 作为考核指标，其参考解为 $\omega=0.408$\cite{katili1993}。
+本算例取 $60^\circ$ 菱形锐角斜板（Razzaque 问题），锐角为 $60^\circ$，边长 $L=100$，厚度 $t=10^{-3}$，长厚比 $L/t=10^{5}$，材料为各向同性线弹性，杨氏模量 $E=1085$、泊松比 $\nu=0.31$，板上作用横向均布荷载 $\bar p=1$，边界取桥式条件：边 $AB$ 与 $CD$ 取硬简支（$w=0$、$\beta_s=0$），边 $AD$ 与 $BC$ 自由，如图~\ref{fig:skew-model} 所示。该问题无解析解，以无量纲中心挠度 $\omega=10^3w_cD^b/(\bar pL^4)$（$D^b=Et^3/[12(1-\nu^2)]$）的收敛作为考核指标；文献给出的参考中心挠度为 $\omega=0.7945$（按 $10^2$ 口径），即本文 $\omega$ 口径的 $7.945$\cite{katili1993}。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.66\textwidth]{figures/skew_model.png}
-    \caption{\centering{菱形锐角斜板示意图}}
+    \includegraphics[width=0.60\textwidth]{figures/skew_model.png}
+    \caption{\centering{菱形锐角斜板示意图（$60^\circ$，$AB/CD$ 硬简支、$AD/BC$ 自由）}}
     \label{fig:skew-model}
 \end{figure}
 
-如图\ref{fig:skew-mesh}所示，三个场均采用均匀网格离散；计算共取四组网格，其挠度场节点数依次为81、289、1089与4225，转角场与剪力场的节点数按4.5节给出的约束比确定。
+如图~\ref{fig:skew-mesh} 所示，三个场均采用均匀三角形网格离散；计算共取四组网格，转角场与剪力场的节点数依次为 81、289、1089 与 4225，RK3 最优约束比的挠度场节点数为 64、256、1024 与 4096，RK3 $1{:}1{:}1$ 与 FEM 的挠度场与转角场同网格，DSG3 的挠度与转角共用 81、289、1089 与 4225 网格。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.80\textwidth]{figures/skew_mesh.png}
-    \caption{\centering{斜板问题节点离散}}
+    \includegraphics[width=0.66\textwidth]{figures/skew_mesh.png}
+    \caption{\centering{斜板问题节点离散（$n_q=n_\varphi=289$）}}
     \label{fig:skew-mesh}
+\end{figure}
+
+四套离散为 RK3 最优约束比、RK3 $1{:}1{:}1$、FEM $1{:}1{:}1$ 与 DSG3：前二者以无网格 RK（线性基，面积法支撑 1.5）离散 $w$ 与 $\varphi$、以线性三角形有限元离散 $q$；FEM 以同网格有限元离散 $w$ 与 $\varphi$；DSG3 为位移型有限元，其剪力按假定剪应变场换算。图~\ref{fig:skew-conv} 给出四套离散四档网格的中心挠度及其向极限的收敛。四档网格下 RK3 最优约束比的中心挠度为 7.884、7.932、7.936 与 7.935，RK3 $1{:}1{:}1$ 为 8.065、7.983、7.948 与 7.939，FEM 为 8.101、7.986、7.947 与 7.938，三者均随加密趋于同一极限 $\omega_\infty\approx7.935$（与文献\cite{katili1993}按 $10^2$ 口径给出的 $0.7945$，即本文 $\omega$ 口径的 $7.945$，相差约 $0.1\%$）；其中 RK3 最优约束比在粗网格上最接近该极限。作为对比，DSG3 四档的中心挠度为 7.263、7.309、7.321 与 7.325，收敛到约 $7.325$，与上述极限相差约 $7.7\%$。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/skew_conv.png}
+    \caption{\centering{$60^\circ$ 菱形斜板中心挠度的收敛：RK3 最优约束比、RK3 $1{:}1{:}1$、FEM $1{:}1{:}1$ 与 DSG3}}
+    \label{fig:skew-conv}
+\end{figure}
+
+图~\ref{fig:skew-q} 给出 $n_q=n_\varphi=1089$ 网格上四套离散的剪力模 $|\mathbf{q}|$ 云图：RK3 的两套离散与 FEM 的等值线均光滑，而 DSG3 的等值线在内部与边界附近出现明显震荡，幅值也明显偏大。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/skew_q.png}
+    \caption{\centering{$60^\circ$ 菱形斜板剪力模 $|\mathbf{q}|$ 的云图（$n_q=n_\varphi=1089$）：上行为 RK3 最优约束比与 RK3 $1{:}1{:}1$，下行为 FEM $1{:}1{:}1$ 与 DSG3}}
+    \label{fig:skew-q}
 \end{figure}
 
 \subsection{与 FEM$(w,\varphi)$+Meshfree$(q)$ 方案的对比讨论}
